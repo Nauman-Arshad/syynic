@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Bot, CodeXml, Globe } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { serviceIcons, serviceTones, isDarkTone } from "@/lib/service-cards";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageHero } from "@/components/layout/PageHero";
 import { Container } from "@/components/layout/Container";
@@ -13,17 +14,17 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: `Services — ${site.name}`,
   description:
-    "Custom AI automations, SaaS development, and web design and development from one senior team. See what each engagement includes.",
+    "AI automation and agents, custom software, SaaS and web apps, mobile, DevOps, modernization, integrations, and UI/UX design from one senior team. See what each engagement includes.",
 };
 
-const icons = { bot: Bot, code: CodeXml, globe: Globe } as const;
+const tones = serviceTones(services);
 
 export default function ServicesPage() {
   return (
     <PageShell>
       <PageHero
         eyebrow="Services"
-        title="Three ways we turn technology into measurable growth."
+        title="Twelve ways we turn technology into measurable growth."
         intro="Every engagement is scoped to a number it should move, built by senior people, and handed over with the code, infrastructure, and documentation you need to own it."
       />
 
@@ -31,25 +32,33 @@ export default function ServicesPage() {
         <Container>
           <ul className="grid grid-cols-1 gap-[18px] md:grid-cols-3">
             {services.map((s, i) => {
-              const Icon = icons[s.icon];
+              const Icon = serviceIcons[s.icon];
+              const tone = tones[i];
+              const dark = isDarkTone(tone);
               return (
                 <Reveal key={s.slug} as="li" delay={i * 0.08}>
-                  <Card tone={"highlighted" in s && s.highlighted ? "lime" : "light"} className="flex h-full flex-col">
-                    <span className="grid h-[3rem] w-[3rem] place-items-center rounded-[12px] bg-tile-dark text-white shadow-[inset_0_1px_0_rgba(255,255,255,.28),0_12px_22px_-12px_rgba(16,24,40,.6)]">
+                  <Card tone={tone} className="flex h-full flex-col">
+                    <span
+                      className={`grid h-[3rem] w-[3rem] place-items-center rounded-[12px] shadow-[inset_0_1px_0_rgba(255,255,255,.28),0_12px_22px_-12px_rgba(16,24,40,.6)] ${
+                        dark ? "bg-white text-ink" : "bg-tile-dark text-white"
+                      }`}
+                    >
                       <Icon className="h-[22px] w-[22px]" strokeWidth={2} />
                     </span>
                     <h2 className="mt-[1rem] text-[1.125rem] font-semibold tracking-[-0.012em]">{s.title}</h2>
-                    <p className="mt-[0.5rem] text-[0.875rem] leading-[1.55] text-ink/70">{s.summary}</p>
+                    <p className={`mt-[0.5rem] text-[0.875rem] leading-[1.55] ${dark ? "text-white/78" : "text-ink/70"}`}>{s.summary}</p>
                     <ul className="mt-[1rem] space-y-[0.5rem]">
                       {s.bullets.map((b) => (
-                        <li key={b} className="text-[0.875rem] leading-[1.45] text-ink/85">
+                        <li key={b} className={`text-[0.875rem] leading-[1.45] ${dark ? "text-white/88" : "text-ink/85"}`}>
                           {b}
                         </li>
                       ))}
                     </ul>
                     <Link
                       href={`/services/${s.slug}`}
-                      className="mt-auto inline-flex items-center gap-[0.4rem] pt-[1.4rem] text-[0.875rem] font-medium text-ink transition-colors hover:text-ink/70"
+                      className={`mt-auto inline-flex items-center gap-[0.4rem] pt-[1.4rem] text-[0.875rem] font-medium transition-colors ${
+                        dark ? "text-white hover:text-white/70" : "text-ink hover:text-ink/70"
+                      }`}
                     >
                       Explore {s.eyebrow}
                       <ArrowUpRight className="h-[0.8rem] w-[0.8rem]" strokeWidth={2.4} />

@@ -107,7 +107,7 @@ export function Footer() {
         {/* ------------------------------------------------------ bottom bar */}
         <div className="mt-[2.4rem] flex flex-col items-center justify-between gap-4 sm:flex-row">
           <a href={links.home} aria-label={`${site.name} home`} className="sm:flex-1">
-            <Image src={site.logo} alt={site.name} width={231} height={90} className="h-8 w-auto" />
+            <Image src={site.logo} alt={site.name} width={244} height={90} className="h-8 w-auto" />
           </a>
           <div className="flex items-center gap-[1.6rem]">
             <a href={links.terms} className="text-[0.875rem] text-white/60 transition-colors hover:text-white">

@@ -48,7 +48,7 @@ const organizationLd = {
   "@type": "Organization",
   name: site.name,
   url: site.url,
-  logo: `${site.url}${site.logo}`,
+  logo: `${site.url}${site.logoPng}`,
   email,
   description: site.description,
   sameAs: social.map((s) => s.href),

@@ -135,7 +135,7 @@ export function Hero() {
 
             <p
               style={{ animationDelay: "0.21s" }}
-              className="animate-rise mt-[1.2rem] max-w-[25.6rem] text-[1rem] leading-[1.68] text-white/80 [text-shadow:0_1px_3px_rgba(0,0,0,.45)] lg:text-[#1B1C1E] lg:[text-shadow:none]"
+              className="animate-rise mt-[1.3rem] max-w-[34rem] text-[1.25rem] leading-[1.6] text-white/85 sm:text-[1.375rem] [text-shadow:0_1px_3px_rgba(0,0,0,.45)] lg:text-[#1B1C1E] lg:[text-shadow:none]"
             >
               {hero.subheadline}
             </p>
@@ -146,13 +146,13 @@ export function Hero() {
             >
               <a
                 href={links.bookCall}
-                className="rounded-full bg-ink px-[1.6rem] py-[0.64rem] text-[0.875rem] font-medium text-white ring-1 ring-white/20 lg:ring-0 shadow-[0_16px_34px_-16px_rgba(0,0,0,.85)] transition-all duration-300 ease-smooth hover:-translate-y-[2px] hover:shadow-[0_24px_46px_-18px_rgba(0,0,0,.9)] active:translate-y-0"
+                className="rounded-full bg-ink px-[1.9rem] py-[0.8rem] text-[1.0625rem] font-medium text-white ring-1 ring-white/20 lg:ring-0 shadow-[0_16px_34px_-16px_rgba(0,0,0,.85)] transition-all duration-300 ease-smooth hover:-translate-y-[2px] hover:shadow-[0_24px_46px_-18px_rgba(0,0,0,.9)] active:translate-y-0"
               >
                 {hero.primaryCta}
               </a>
               <a
                 href={links.work}
-                className="group inline-flex items-center gap-[0.4rem] text-[0.875rem] font-medium text-white/95 [text-shadow:0_1px_3px_rgba(0,0,0,.35)] transition-colors hover:text-white lg:text-ink lg:[text-shadow:none] lg:hover:text-ink/70"
+                className="group inline-flex items-center gap-[0.4rem] text-[1.0625rem] font-medium text-white/95 [text-shadow:0_1px_3px_rgba(0,0,0,.35)] transition-colors hover:text-white lg:text-ink lg:[text-shadow:none] lg:hover:text-ink/70"
               >
                 {hero.secondaryCta}
                 <ChevronRight

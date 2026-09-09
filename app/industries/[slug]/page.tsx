@@ -30,7 +30,7 @@ export function generateMetadata({ params }: Params): Metadata {
 export default function IndustryPage({ params }: Params) {
   const ind = industryBySlug(params.slug);
   if (!ind) notFound();
-  const proof = caseStudyBySlug(ind.caseStudy);
+  const proof = ind.caseStudy ? caseStudyBySlug(ind.caseStudy) : undefined;
   const others = industries.filter((o) => o.slug !== ind.slug);
 
   return (

@@ -1,3 +1,10 @@
+/*
+ * HIDDEN: the pricing page is switched off for now.
+ * This folder is prefixed with an underscore, which makes it a private folder
+ * that Next.js does not route. To bring the page back, rename app/_pricing to
+ * app/pricing and restore the commented Pricing references in app/page.tsx,
+ * app/sitemap.ts, content/nav.ts, and content/footer.ts.
+ */
 import type { Metadata } from "next";
 import { CheckCircle2 } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";

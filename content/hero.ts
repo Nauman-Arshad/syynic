@@ -3,7 +3,7 @@ import { faces } from "@/lib/images";
 export const hero = {
   headline: "Build what your competitors will copy.",
   subheadline:
-    "We design and ship custom AI automations, production-grade SaaS, and websites engineered to convert. One senior team from strategy to launch, with results you can measure in weeks.",
+    "We design and ship AI automations and agents, custom software, SaaS and mobile apps, and websites engineered to convert. One senior team from strategy to launch, with results you can measure in weeks.",
   primaryCta: "Book a Discovery Call",
   secondaryCta: "See Our Work",
   /* Placeholder figures — replace with verified numbers before launch. */

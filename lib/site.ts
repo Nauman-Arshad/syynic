@@ -10,14 +10,18 @@ export const site = {
   /** Short form used in the copyright line. */
   shortName: "Syyniq",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com",
-  title: "Syyniq — AI automation, SaaS, and web development agency",
+  title: "Syyniq — AI automation, software, and web development agency",
   description:
-    "Custom AI automations, production-grade SaaS, and websites engineered to convert. One senior team from strategy to launch, with results you can measure in weeks.",
+    "We design and ship AI automations and agents, custom software, SaaS and mobile apps, and websites engineered to convert. One senior team from strategy to launch, with results you can measure in weeks.",
   themeColor: "#040405",
-  /** Brand assets in /public/brand. `logo` is the light-on-dark lockup used on the dark navbar. */
-  logo: "/brand/syyniq-logo-dark.png",
+  /**
+   * Brand assets in /public/brand. `logo` is the flat white lockup (SVG) used on the dark navbar
+   * and footer; `logoPng` is the same lockup as a raster for structured data and previews.
+   */
+  logo: "/brand/syyniq-logo-white.svg",
+  logoPng: "/brand/syyniq-logo-white.png",
   logoLight: "/brand/syyniq-logo-light.png",
-  mark: "/brand/syyniq-mark.png",
+  mark: "/brand/syyniq-mark-white.svg",
 } as const;
 
 export const email = "contact@syyniq.com";
@@ -59,11 +63,16 @@ export const links = {
   work: "/work",
   industries: "/industries",
   about: "/about",
+  careers: "/careers",
   team: "/team",
   projects: "/projects",
   reviews: "/reviews",
-  pricing: "/pricing",
+  pricing: "/pricing", // Route is hidden for now (app/_pricing); kept so the link can be restored in one move.
   faq: "/#faq",
+  resources: "/resources",
+  blog: "/blog",
+  audit: "/ai-workflow-audit",
+  guides: "/guides",
   /** Discovery-call CTA: the Calendly event (see `calendly` above). */
   bookCall: calendlyUrl,
   email: `mailto:${email}`,

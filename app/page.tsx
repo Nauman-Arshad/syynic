@@ -13,7 +13,8 @@ const Services = dynamic(() => import("@/components/sections/Services").then((m)
 const Steps = dynamic(() => import("@/components/sections/Steps").then((m) => m.Steps));
 const WhyUs = dynamic(() => import("@/components/sections/WhyUs").then((m) => m.WhyUs));
 const QuoteMarquee = dynamic(() => import("@/components/sections/QuoteMarquee").then((m) => m.QuoteMarquee));
-const Pricing = dynamic(() => import("@/components/sections/Pricing").then((m) => m.Pricing));
+// Pricing is hidden for now. Restore this import and the <Pricing /> section below to bring it back.
+// const Pricing = dynamic(() => import("@/components/sections/Pricing").then((m) => m.Pricing));
 const CaseStudies = dynamic(() => import("@/components/sections/CaseStudies").then((m) => m.CaseStudies));
 const Projects = dynamic(() => import("@/components/sections/Projects").then((m) => m.Projects));
 const Testimonials = dynamic(() => import("@/components/sections/Testimonials").then((m) => m.Testimonials));
@@ -30,7 +31,7 @@ export default function Home() {
         <Steps />
         <WhyUs />
         <QuoteMarquee />
-        <Pricing />
+        {/* <Pricing /> */}
         <CaseStudies />
         <Projects limit={3} />
         <Testimonials />
