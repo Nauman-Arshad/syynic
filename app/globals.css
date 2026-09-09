@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --page: #f6f6f6;
+  }
+
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /*
+     * 16px at and below the comp's 1024px frame, growing to 18px on wide
+     * screens. The rem scale below is 12 / 14 / 16px at 1024 (captions /
+     * secondary / body), which keeps every size at or above the 12px floor.
+     */
+    font-size: clamp(16px, 1.5625vw, 18px);
+  }
+
+  body {
+    @apply bg-page text-ink font-sans;
+    /* Prevent horizontal scrollbars from decorative overflow (marquees, hero sphere) */
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #d2f5a0;
+    color: #0b0b0c;
+  }
+}
+
+@layer components {
+  /* ---------- Section headings: muted first line, solid second line ---------- */
+  .heading-muted {
+    @apply block text-[#9EA3A7] font-medium;
+  }
+
+  .heading-gradient {
+    background: linear-gradient(
+      90deg,
+      #9ba0a4 0%,
+      #35383b 24%,
+      #0b0b0c 50%,
+      #35383b 76%,
+      #9ba0a4 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ---------- Soft neumorphic surfaces used across the light sections ---------- */
+  .surface-card {
+    @apply rounded-3xl bg-white/90 shadow-card ring-1 ring-black/[.04] backdrop-blur-[2px];
+  }
+
+  .surface-quiet {
+    background: linear-gradient(180deg, #fdfdfd 0%, #f4f4f4 100%);
+  }
+
+  /* ---------- Film grain overlay used on the hero + footer ---------- */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    /* A pre-rendered noise tile: the previous inline SVG feTurbulence filter
+       had to be rasterised on every first paint, which held back the hero's
+       largest paint by ~2s on a throttled phone. Normal blending keeps the
+       grain visible on the hero's pure blacks. */
+    opacity: 0.15;
+    background-image: url("/images/noise.png");
+    background-size: 96px 96px;
+  }
+
+  /* ---------- Marquee rows ---------- */
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      #000 6%,
+      #000 94%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0,
+      #000 6%,
+      #000 94%,
+      transparent 100%
+    );
+  }
+
+  .marquee-track:hover > * {
+    animation-play-state: paused;
+  }
+
+  /* ---------- Dashed divider used inside the pricing cards ---------- */
+  .dashed-rule {
+    height: 1px;
+    background-image: linear-gradient(
+      90deg,
+      currentColor 0 6px,
+      transparent 6px 12px
+    );
+    background-repeat: repeat-x;
+    background-size: 12px 1px;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

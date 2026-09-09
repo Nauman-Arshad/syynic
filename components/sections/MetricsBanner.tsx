@@ -1,0 +1,52 @@
+"use client";
+
+import React from "react";
+import { m } from "framer-motion";
+import { useReveal, EASE } from "@/lib/motion";
+import { Container } from "@/components/layout/Container";
+import { metrics } from "@/content/metrics";
+
+
+export function MetricsBanner() {
+  const { on, from } = useReveal();
+
+  return (
+    <div className="relative z-20">
+      <Container>
+        <m.div
+          initial={from({ opacity: 0, y: 34 })}
+          {...on({ opacity: 1, y: 0 })}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.8, ease: EASE }}
+          className="relative -mt-[75px] overflow-hidden rounded-[22px] border border-white/60  shadow-[0_1px_2px_rgba(16,24,40,.04),0_34px_60px_-34px_rgba(16,24,40,.35)] backdrop-blur-xl"
+        >
+          <m.ul
+            initial={from("hidden")}
+            {...on("show")}
+            viewport={{ once: true, amount: 0.4 }}
+            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.09, delayChildren: 0.15 } } }}
+            className="relative grid grid-cols-2 gap-y-8 px-6 py-[1.7rem] sm:px-10 md:grid-cols-4 md:gap-y-0"
+          >
+            {metrics.map((metric, i) => (
+              <m.li
+                key={metric.label}
+                variants={{
+                  hidden: { opacity: 0, y: 16 },
+                  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
+                }}
+                className={`flex flex-col items-center text-center ${
+                  i > 0 ? "md:border-l md:border-black/[.07]" : ""
+                } ${i % 2 === 1 ? "border-l border-black/[.07]" : ""}`}
+              >
+                <span className="text-[1.9375rem] font-medium leading-none tracking-[-0.03em] text-[#2A1E45]">
+                  {metric.value}
+                </span>
+                <span className="mt-[0.75rem] text-[0.875rem] text-ink/85">{metric.label}</span>
+              </m.li>
+            ))}
+          </m.ul>
+        </m.div>
+      </Container>
+    </div>
+  );
+}
