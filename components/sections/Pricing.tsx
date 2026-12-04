@@ -21,7 +21,7 @@ function BillingToggle({
 }) {
   return (
     <div className="flex justify-center">
-      <div className="relative flex items-center gap-1 rounded-full bg-[#F1F1F1] p-[6px] pr-[7px] shadow-[inset_0_1px_2px_rgba(16,24,40,.06),0_1px_0_#fff]">
+      <div className="relative flex items-center gap-1 rounded-full bg-accent-50/70 p-[6px] pr-[7px] shadow-[inset_0_1px_2px_rgba(16,24,40,.06),0_1px_0_#fff]">
         {(["monthly", "yearly"] as const).map((c) => (
           <button
             key={c}
@@ -119,8 +119,8 @@ export function Pricing({ embedded = false }: { embedded?: boolean }) {
                 className={[
                   "flex flex-col rounded-[18px] p-[1.25rem] transition-all duration-500 ease-smooth hover:-translate-y-[7px]",
                   lime
-                    ? "bg-lime-300 shadow-[inset_0_1px_0_rgba(255,255,255,.5),0_1px_2px_rgba(16,24,40,.05),0_28px_52px_-32px_rgba(120,160,60,.8)] hover:shadow-[0_38px_66px_-30px_rgba(120,160,60,.95)]"
-                    : "bg-gradient-to-b from-white to-[#F5F6F6] ring-1 ring-black/[.04] shadow-[inset_0_1px_0_#fff,0_1px_2px_rgba(16,24,40,.05),0_34px_60px_-30px_rgba(16,24,40,.45)] hover:shadow-[inset_0_1px_0_#fff,0_44px_74px_-30px_rgba(16,24,40,.5)]",
+                    ? "bg-accent-100 shadow-[inset_0_1px_0_rgba(255,255,255,.5),0_1px_2px_rgba(16,24,40,.05),0_28px_52px_-32px_rgba(37,99,235,.55)] hover:shadow-[0_38px_66px_-30px_rgba(120,160,60,.95)]"
+                    : "bg-white ring-1 ring-black/[.04] shadow-[inset_0_1px_0_#fff,0_1px_2px_rgba(16,24,40,.05),0_34px_60px_-30px_rgba(16,24,40,.45)] hover:shadow-[inset_0_1px_0_#fff,0_44px_74px_-30px_rgba(16,24,40,.5)]",
                 ].join(" ")}
               >
                 {/* ------------------------------------------- name + badge */}
@@ -150,7 +150,7 @@ export function Pricing({ embedded = false }: { embedded?: boolean }) {
                   className={[
                     "mt-[1.1rem] block rounded-full py-[0.72rem] text-center text-[0.875rem] font-medium transition-all duration-300 ease-smooth active:translate-y-0",
                     lime
-                      ? "bg-lime-200 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,.85),0_10px_22px_-12px_rgba(120,160,60,.9)] hover:-translate-y-[2px] hover:bg-lime-100 hover:shadow-[0_18px_32px_-14px_rgba(120,160,60,1)]"
+                      ? "bg-accent-100 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,.85),0_10px_22px_-12px_rgba(37,99,235,.6)] hover:-translate-y-[2px] hover:bg-accent-50 hover:shadow-[0_18px_32px_-14px_rgba(120,160,60,1)]"
                       : "bg-ink text-white shadow-[0_14px_28px_-14px_rgba(0,0,0,.85)] hover:-translate-y-[2px] hover:shadow-[0_22px_40px_-16px_rgba(0,0,0,.9)]",
                   ].join(" ")}
                 >

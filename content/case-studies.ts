@@ -1,112 +1,142 @@
-import { images } from "@/lib/images";
+import { work } from "@/lib/images";
 
 /*
- * Placeholder case studies. Titles, figures, and client descriptions are
- * illustrative; replace with real, approved engagements before launch.
+ * Case studies from real engagements. Facts and figures come from the Upwork
+ * portfolio and contract history; quotes are word for word from the client's
+ * Upwork review. Timelines are the contract dates. Images are the project's
+ * own portfolio images from Upwork (see `work` in lib/images.ts).
  */
-export const caseStudies = [
-  {
-    slug: "ai-support-ecommerce",
-    title: "Automated customer support for an e-commerce leader",
-    outcome: "An AI support agent resolves most tickets without a human, cutting first response from hours to seconds.",
-    result: "78% of tickets resolved by AI",
-    client: "Multi-brand online retailer",
-    industry: "eCommerce",
-    services: ["ai-automations"],
-    timeline: "6 weeks",
-    image: images.audio[0],
-    challenge:
-      "A support team of nine was handling 20,000 tickets a month, most of them order status, returns, and sizing questions. First response averaged eleven hours and the backlog spiked after every campaign.",
-    approach: [
-      "Mapped the ticket mix and found that four intents covered most of the volume.",
-      "Built an AI agent connected to the order system, returns portal, and helpdesk, with answers grounded in live order data.",
-      "Added confidence thresholds and a one-click handoff so anything unusual reached a person with full context.",
-      "Rolled out by intent over three weeks, measuring resolution and customer satisfaction at each step.",
-    ],
-    results: [
-      { value: "78%", label: "Tickets resolved without a human" },
-      { value: "< 30s", label: "First response, from 11 hours" },
-      { value: "+12 pts", label: "CSAT on automated conversations" },
-    ],
-    quote: "Our AI agent now closes most support tickets before a human sees them, and the team finally has time for the hard ones.",
-  },
-  {
-    slug: "logistics-saas-mvp",
-    title: "Spreadsheet to SaaS in 8 weeks for a logistics startup",
-    outcome: "A manual dispatch process became a multi-tenant platform with paying customers from month one.",
-    result: "12,000+ shipments a month",
-    client: "Regional freight and dispatch startup",
-    industry: "Logistics & Field Operations",
-    services: ["saas-development"],
-    timeline: "8 weeks to launch",
-    image: images.audio[1],
-    challenge:
-      "Dispatch ran on shared spreadsheets and phone calls. The founders had signed three carriers who wanted a real product, and every week on spreadsheets risked losing them.",
-    approach: [
-      "Two-week discovery to model shipments, carriers, and pricing, and to cut the scope to what the first customers would pay for.",
-      "Multi-tenant platform with roles, dispatch board, driver app, and invoicing, built in weekly increments the founders demoed to carriers.",
-      "Cloud infrastructure, CI/CD, and monitoring in place before the first customer went live.",
-      "Ongoing sprints after launch, adding route optimisation and customer tracking pages as usage grew.",
-    ],
-    results: [
-      { value: "8 wks", label: "From kickoff to first paying customer" },
-      { value: "12,000+", label: "Shipments handled per month" },
-      { value: "0", label: "Rebuilds through 20x growth" },
-    ],
-    quote: "Six weeks from whiteboard to paying customers. They designed for scale before we asked.",
-  },
-  {
-    slug: "b2b-website-rebuild",
-    title: "Website rebuild that tripled qualified leads for a B2B consultancy",
-    outcome: "A conversion-first redesign with sub-second load times, plus technical SEO that lifted organic traffic.",
-    result: "3.1x demo bookings in 90 days",
-    client: "B2B operations consultancy",
-    industry: "B2B Services",
-    services: ["web-development"],
-    timeline: "5 weeks",
-    image: images.audio[2],
-    challenge:
-      "The old site took six seconds to load, buried the offer under service pages, and converted less than one percent of visitors. Paid traffic was being wasted on it.",
-    approach: [
-      "Repositioned the site around one outcome and one call to action, with proof placed where doubts arise.",
-      "Rebuilt on Next.js with a performance budget enforced in CI, cutting load time to under a second on mobile.",
-      "Migrated every URL with redirects, added structured data, and fixed crawl issues that had hidden half the site from search.",
-      "Launched with analytics and a testing plan, then iterated monthly on the pages that mattered.",
-    ],
-    results: [
-      { value: "3.1x", label: "Demo bookings in 90 days" },
-      { value: "0.8s", label: "Mobile load time, from 6s" },
-      { value: "+64%", label: "Organic traffic in six months" },
-    ],
-    quote: "Our site loads in under a second and demo bookings tripled.",
-  },
-  {
-    slug: "dental-voice-agent",
-    title: "After-hours voice agent for a multi-location dental group",
-    outcome: "A voice agent books appointments and answers insurance questions across every clinic, all night.",
-    result: "14 clinics, zero missed calls",
-    client: "Dental group with 14 locations",
-    industry: "Healthcare",
-    services: ["ai-automations"],
-    timeline: "4 weeks",
-    image: images.audio[3],
-    challenge:
-      "Calls after 5pm went to voicemail, and most callers never left one. Each clinic used a different scheduling setup, so a single answering service could not book for all of them.",
-    approach: [
-      "Voice agent trained on each clinic's services, hours, and insurance rules, with a shared persona across locations.",
-      "Integrated with the practice management system to check availability and book in real time.",
-      "Escalation path for emergencies and anything the agent was not confident about, with transcripts sent to the front desk.",
-      "Piloted in two clinics, tuned on real calls, then rolled out to all fourteen.",
-    ],
-    results: [
-      { value: "0", label: "Missed after-hours calls" },
-      { value: "+31%", label: "New-patient bookings" },
-      { value: "14", label: "Clinics on one agent" },
-    ],
-    quote: "The voice agent books more appointments than our front desk ever did.",
-  },
-] as const;
+export type CaseStudy = {
+  slug: string;
+  title: string;
+  outcome: string;
+  /** Short headline result shown as a pill on cards. */
+  result: string;
+  client: string;
+  industry: string;
+  /** Service slugs from content/services.ts. */
+  services: readonly string[];
+  timeline: string;
+  image: string;
+  imageAlt: string;
+  challenge: string;
+  approach: readonly string[];
+  results: readonly { value: string; label: string }[];
+  /** Word for word from the client's review, when there is one. */
+  quote?: string;
+};
 
-export type CaseStudy = (typeof caseStudies)[number];
+export const caseStudies: readonly CaseStudy[] = [
+  {
+    slug: "culture-shift-leadership-assessment",
+    title: "A leadership assessment platform built from scratch for Culture Shift Advisors",
+    outcome:
+      "A multi-part leadership framework became a working online self-assessment platform for enterprise clients, delivered on schedule.",
+    result: "1,027 hours, delivered on schedule",
+    client: "Culture Shift Advisors",
+    industry: "Leadership development",
+    services: ["custom-software-development", "web-development"],
+    timeline: "6 months full-time, then ongoing",
+    image: work.cultureShift,
+    imageAlt: "Leadership assessment platform showing self-assessment results scored by part",
+    challenge:
+      "Culture Shift Advisors, a US leadership-development company, had a multi-part leadership framework that lived on paper. Enterprise clients needed to take the assessments online and get scored results.",
+    approach: [
+      "Owned the build end to end, from requirements to launch, working full time for six months.",
+      "Built multi-part assessments backed by an item catalog, with the scoring logic and database behind them.",
+      "Wrote the Node.js and JavaScript back end and the user-facing front end, deployed on Replit and Vercel.",
+      "Tracked progress weekly in ClickUp, then moved into ongoing maintenance and development on follow-on contracts.",
+    ],
+    results: [
+      { value: "1,027", label: "Hours delivered" },
+      { value: "6 months", label: "Full-time build, on schedule" },
+      { value: "5.0★", label: "Upwork review" },
+    ],
+    quote:
+      "He took our requirements for a complex, multi-part leadership assessment system and turned them into a working, reliable platform in Replit.",
+  },
+  {
+    slug: "cardex-trading-card-app",
+    title: "CARDEX: an AI trading card scanner, live on iOS and Android",
+    outcome:
+      "A cross-platform app that scans, identifies, and prices trading cards in seconds, published on both app stores.",
+    result: "Live on iOS and Android, 1K+ installs",
+    client: "CARDEX",
+    industry: "Consumer apps and marketplaces",
+    services: ["mobile-app-development", "saas-development"],
+    timeline: "Feb – May 2026 (MVP phase 1)",
+    image: work.cardex,
+    imageAlt: "CARDEX app screens scanning and pricing trading cards",
+    challenge:
+      "Collectors value cards by searching several price sites by hand. CARDEX wanted an app that recognises a card from the camera and prices it instantly, plus a marketplace that connects collectors.",
+    approach: [
+      "On-device AI camera scanning, including bulk scans of up to 100 photos with multi-card detection.",
+      "Live pricing from TCGPlayer, PriceCharting, and eBay APIs, with PSA, BGS, and CGC graded values.",
+      "Portfolio tracking with price-history charts in 30+ currencies, and in-app subscriptions.",
+      "A React and Supabase marketplace for card bounties, live pricing, and location-based matching between collectors.",
+    ],
+    results: [
+      { value: "1K+", label: "Installs on iOS and Android" },
+      { value: "100", label: "Photos per bulk scan" },
+      { value: "30+", label: "Currencies supported" },
+    ],
+    quote:
+      "He has been an integral part of building my project and I would highly recommend hiring him!",
+  },
+  {
+    slug: "irevise-edtech-saas",
+    title: "iRevise: running a live EdTech SaaS end to end",
+    outcome:
+      "Full ownership of a revision platform for students, from Stripe subscriptions to infrastructure, with more than half of new users choosing a paid plan.",
+    result: "56%+ of new users convert to paid",
+    client: "iRevise",
+    industry: "Education (EdTech)",
+    services: ["saas-development", "devops-cloud"],
+    timeline: "Sep 2024 – Jul 2026",
+    image: work.irevise,
+    imageAlt: "The iRevise study hub home page",
+    challenge:
+      "iRevise serves students with revision notes, past exam papers, MCQs, and tutorial videos. It needed one developer to own the product, fix what was fragile, and keep shipping.",
+    approach: [
+      "Implemented Stripe subscription plans with plan-based access control.",
+      "Designed the PostgreSQL database architecture and moved slow work into Sidekiq background jobs.",
+      "Migrated hosting from Heroku to Hetzner and took over all infrastructure and DevOps.",
+      "Automated email workflows with Zapier, and fixed bugs and built features on own initiative.",
+    ],
+    results: [
+      { value: "56%+", label: "New users converting to paid" },
+      { value: "30%", label: "Faster background task execution" },
+      { value: "22 months", label: "Continuous engagement" },
+    ],
+    quote:
+      "He took full ownership of the project rather than just executing tickets — fixing existing bugs and building new functionality on his own initiative.",
+  },
+  {
+    slug: "bodygood-telehealth",
+    title: "BodyGood: a telehealth platform from patient intake to refills",
+    outcome:
+      "End-to-end virtual care for a healthcare brand: intake, clinical review, insurance, pharmacy, payments, and automated patient communication.",
+    result: "Full patient journey, intake to refill",
+    client: "Body Good Studio",
+    industry: "Healthcare",
+    services: ["saas-development", "ai-automations"],
+    timeline: "May 2025 – Jan 2026",
+    image: work.bodygood,
+    imageAlt: "The Body Good Studio website",
+    challenge:
+      "Body Good Studio runs physician-led GLP-1 care online. Every step of the patient journey, from intake to monthly refills, had to work digitally and hand off cleanly between patients, clinicians, insurers, and pharmacies.",
+    approach: [
+      "Built patient onboarding and medical intake workflows.",
+      "Built treatment, subscription, payment, and refill workflows.",
+      "Integrated insurance and benefits checks with pharmacy operations.",
+      "Automated patient messaging and follow-ups with n8n and the OpenAI API, alongside clinician review tools.",
+    ],
+    results: [
+      { value: "End to end", label: "Intake, review, pharmacy, and refills" },
+      { value: "n8n + OpenAI", label: "Patient communication automation" },
+      { value: "8 months", label: "Engagement" },
+    ],
+  },
+];
 
 export const caseStudyBySlug = (slug: string) => caseStudies.find((c) => c.slug === slug);

@@ -46,7 +46,7 @@ export default function IndustryPage({ params }: Params) {
                 <ul className="mt-[1.1rem] space-y-[0.8rem]">
                   {ind.pains.map((p) => (
                     <li key={p} className="flex items-start gap-[0.7rem]">
-                      <CircleAlert className="mt-[0.15rem] h-[0.95rem] w-[0.95rem] shrink-0 text-lime-300" strokeWidth={1.8} />
+                      <CircleAlert className="mt-[0.15rem] h-[0.95rem] w-[0.95rem] shrink-0 text-accent-300" strokeWidth={1.8} />
                       <span className="text-[0.9375rem] leading-[1.5] text-white/85">{p}</span>
                     </li>
                   ))}
@@ -77,7 +77,7 @@ export default function IndustryPage({ params }: Params) {
             <Reveal>
               <Link href={`/work/${proof.slug}`} className="group block">
                 <Card className="grid grid-cols-1 gap-6 p-[0.9rem] md:grid-cols-12 md:items-center">
-                  <div className="relative aspect-[201/90] w-full overflow-hidden rounded-[14px] bg-[#1B1030] md:col-span-5 md:aspect-auto md:h-full md:min-h-[220px]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px] bg-navy-900 md:col-span-5">
                     <Image
                       src={proof.image}
                       alt=""

@@ -62,8 +62,8 @@ export default function CaseStudyPage({ params }: Params) {
       {/* ------------------------------------------------- hero image + results */}
       <section className="relative z-20 bg-page">
         <Container>
-          <Reveal className="relative -mt-[2.2rem] aspect-[21/9] w-full overflow-hidden rounded-[22px] bg-[#1B1030] shadow-lift">
-            <Image src={c.image} alt="" fill priority sizes="(max-width: 1024px) 92vw, 1100px" className="object-cover" />
+          <Reveal className="relative mx-auto -mt-[2.2rem] aspect-[4/3] w-full max-w-[680px] overflow-hidden rounded-[22px] bg-navy-900 shadow-lift">
+            <Image src={c.image} alt={c.imageAlt} fill priority sizes="(max-width: 768px) 92vw, 680px" className="object-cover" />
           </Reveal>
           <StatRow stats={c.results} className="mt-[1.4rem]" />
         </Container>
@@ -75,7 +75,7 @@ export default function CaseStudyPage({ params }: Params) {
           <div className="grid grid-cols-1 gap-[18px] lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
               <Card tone="dark" className="h-full hover:translate-y-0">
-                <p className="text-[0.75rem] font-medium uppercase tracking-[0.14em] text-lime-300">The challenge</p>
+                <p className="text-[0.75rem] font-medium uppercase tracking-[0.14em] text-accent-300">The challenge</p>
                 <p className="mt-[1rem] text-[1.0625rem] leading-[1.6] text-white/85">{c.challenge}</p>
               </Card>
             </Reveal>

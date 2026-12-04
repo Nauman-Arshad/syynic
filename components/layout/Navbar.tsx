@@ -64,7 +64,7 @@ function NavDropdown({ item }: { item: NavLink & { children: NonNullable<NavLink
             className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-4"
           >
             <div
-              className={`rounded-[20px] border border-white/10 bg-[#0B0B0D]/95 p-3 shadow-[0_30px_60px_-24px_rgba(0,0,0,.8)] backdrop-blur-xl ${
+              className={`rounded-[20px] border border-white/10 bg-navy-950/95 p-3 shadow-[0_30px_60px_-24px_rgba(0,0,0,.8)] backdrop-blur-xl ${
                 twoColumns ? "w-[40rem]" : "w-[20rem]"
               }`}
             >
@@ -77,7 +77,7 @@ function NavDropdown({ item }: { item: NavLink & { children: NonNullable<NavLink
                         href={c.href}
                         className="group flex items-center gap-3 rounded-[12px] px-3 py-2.5 transition-colors duration-200 hover:bg-white/[.06]"
                       >
-                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-white/[.06] text-white/80 ring-1 ring-white/10 transition-colors duration-200 group-hover:bg-lime-300 group-hover:text-ink">
+                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-white/[.06] text-white/80 ring-1 ring-white/10 transition-colors duration-200 group-hover:bg-accent-500 group-hover:text-white">
                           <Icon className="h-4 w-4" strokeWidth={1.8} />
                         </span>
                         <span className="text-[0.9375rem] font-medium text-white/85 transition-colors group-hover:text-white">
@@ -199,7 +199,8 @@ export function Navbar() {
       <m.div
         initial={false}
         animate={{
-          backgroundColor: scrolled ? "rgba(8,8,9,0.72)" : "rgba(8,8,9,0)",
+          /* 72% read as a muddy grey band over the light sections; near-solid keeps it crisp. */
+          backgroundColor: scrolled ? "rgba(5,11,24,0.9)" : "rgba(5,11,24,0)",
           borderBottomColor: scrolled ? "rgba(255,255,255,0.08)" : "rgba(255,255,255,0)",
           backdropFilter: scrolled ? "blur(16px) saturate(150%)" : "blur(0px)",
         }}
@@ -248,7 +249,7 @@ export function Navbar() {
               </a>
               <a
                 href={links.bookCall}
-                className="hidden rounded-full bg-white px-[0.95rem] py-[0.45rem] text-base font-medium text-ink shadow-[0_10px_28px_-14px_rgba(255,255,255,.75)] transition-all duration-300 ease-smooth hover:-translate-y-[1px] hover:shadow-[0_16px_34px_-12px_rgba(255,255,255,.85)] active:translate-y-0 sm:block"
+                className="hidden rounded-full bg-accent-500 px-[1.05rem] py-[0.5rem] text-[0.9375rem] font-semibold text-white shadow-accentGlow transition-all duration-300 ease-smooth hover:-translate-y-[1px] hover:bg-accent-400 active:translate-y-0 sm:block"
               >
                 Book a Discovery Call
               </a>
@@ -276,7 +277,7 @@ export function Navbar() {
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="lg:hidden"
           >
-            <div className="max-h-[calc(100dvh-68px)] overflow-y-auto border-b border-white/10 bg-[#08080A]/95 backdrop-blur-xl">
+            <div className="max-h-[calc(100dvh-68px)] overflow-y-auto border-b border-white/10 bg-navy-950/95 backdrop-blur-xl">
               <Container className="py-5">
                 <ul className="flex flex-col">
                   {navLinks.map((l, i) => (
@@ -301,7 +302,7 @@ export function Navbar() {
                   <a
                     href={links.bookCall}
                     onClick={() => setOpen(false)}
-                    className="flex-1 rounded-full bg-white px-5 py-3 text-center text-[1rem] font-medium text-ink"
+                    className="flex-1 rounded-full bg-accent-500 px-5 py-3 text-center text-[1rem] font-semibold text-white"
                   >
                     Book a Discovery Call
                   </a>

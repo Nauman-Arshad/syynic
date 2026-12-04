@@ -25,8 +25,6 @@ export const footerColumns = [
     heading: "Company",
     links: [
       { label: "About", href: links.about },
-      { label: "Team", href: links.team },
-      { label: "Careers", href: links.careers },
       { label: "Our Process", href: links.process },
       { label: "Selected Work", href: links.work },
       { label: "Projects", href: links.projects },
@@ -34,14 +32,7 @@ export const footerColumns = [
       // Pricing is hidden for now.
       // { label: "Pricing", href: links.pricing },
       { label: "FAQ", href: links.faq },
-    ],
-  },
-  {
-    heading: "Resources",
-    links: [
-      { label: "Blog", href: links.blog },
-      { label: "AI Workflow Audit", href: links.audit },
-      { label: "Guides", href: links.guides },
+      { label: "Free AI Workflow Audit", href: links.audit },
     ],
   },
   {

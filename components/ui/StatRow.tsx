@@ -35,7 +35,7 @@ export function StatRow({
         >
           <span
             className={`text-[1.9375rem] font-medium leading-none tracking-[-0.03em] ${
-              onDark ? "text-white" : "text-[#2A1E45]"
+              onDark ? "text-white" : "text-accent-600"
             }`}
           >
             {s.value}

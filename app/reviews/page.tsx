@@ -7,22 +7,16 @@ import { Reveal } from "@/components/ui/Reveal";
 import { StatRow } from "@/components/ui/StatRow";
 import { CtaButtons } from "@/components/ui/CtaButtons";
 import { Testimonials } from "@/components/sections/Testimonials";
-import { QuoteMarquee } from "@/components/sections/QuoteMarquee";
-import { hero } from "@/content/hero";
-import { testimonials } from "@/content/testimonials";
+import { metrics } from "@/content/metrics";
 import { links, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: `Client Reviews — ${site.name}`,
-  description: "What founders, operators, and marketing leads say about working with Syyniq on AI automation, SaaS, and web projects.",
+  description: "Five-star Upwork reviews from clients who built AI automations, SaaS products, and web apps with Syyniq.",
 };
 
-/* Placeholder figures, mirroring the hero card. Replace with verified numbers. */
-const stats = [
-  { value: hero.rating, label: "Average client rating" },
-  { value: `${testimonials.length}+`, label: "Reviews on this page" },
-  { value: hero.trustLine.replace("Trusted by ", ""), label: "Have shipped with us" },
-];
+/* Job Success, earnings, and review count from the public Upwork profile. */
+const stats = [metrics[0], metrics[1], metrics[3]];
 
 export default function ReviewsPage() {
   return (
@@ -30,13 +24,11 @@ export default function ReviewsPage() {
       <PageHero
         eyebrow="Client Reviews"
         title="What it is like to build with us, in clients' words."
-        intro="Unedited feedback from founders, operators, and marketing leads across AI automation, SaaS, and web engagements."
+        intro="Quoted word for word from five-star Upwork reviews, across AI automation, SaaS, and web engagements."
         aside={<StatRow stats={stats} onDark />}
       />
 
       <Testimonials embedded />
-
-      <QuoteMarquee />
 
       <section className="bg-page pb-[4.5rem] pt-[2rem]">
         <Container>

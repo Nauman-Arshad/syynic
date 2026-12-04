@@ -1,14 +1,19 @@
 import React from "react";
 
+/*
+ * Tone keys are historical (the site used to be lime and teal); every page
+ * passes them, so the names stay and only the look changed:
+ *   light – white card            lime – pale blue highlight, dark text
+ *   dark  – navy, white text      teal – electric blue, white text
+ */
 const tones = {
-  light:
-    "bg-gradient-to-b from-[#FCFCFC] to-[#F3F4F4] text-ink ring-1 ring-black/[.035] shadow-[inset_0_1px_0_rgba(255,255,255,.9),0_1px_2px_rgba(16,24,40,.05),0_18px_34px_-22px_rgba(16,24,40,.5)]",
-  lime: "bg-lime-300 text-ink shadow-[inset_0_1px_0_rgba(255,255,255,.55),0_26px_48px_-30px_rgba(120,160,60,.8)]",
-  dark: "bg-slate2 text-white shadow-[inset_0_1px_0_rgba(255,255,255,.12),0_26px_48px_-30px_rgba(12,24,26,.8)]",
-  teal: "bg-[#465F5F] text-white shadow-[inset_0_1px_0_rgba(255,255,255,.14),0_26px_48px_-30px_rgba(20,40,40,.75)]",
+  light: "bg-white text-ink ring-1 ring-ink/[.06] shadow-card",
+  lime: "bg-accent-50 text-ink ring-1 ring-accent-100 shadow-card",
+  dark: "bg-navy-900 text-white ring-1 ring-white/[.06] shadow-[0_24px_48px_-28px_rgba(5,11,24,.75)]",
+  teal: "bg-accent-600 text-white shadow-[0_24px_48px_-28px_rgba(37,99,235,.75)]",
 } as const;
 
-/** The page's soft neumorphic card, in the four tones the home page uses. */
+/** The site's card, in the four tones the pages use. */
 export function Card({
   tone = "light",
   className = "",
@@ -22,7 +27,7 @@ export function Card({
 }) {
   return (
     <Tag
-      className={`rounded-[20px] p-[1.4rem] transition-all duration-500 ease-smooth hover:-translate-y-[4px] ${tones[tone]} ${className}`}
+      className={`rounded-[20px] p-[1.5rem] transition-all duration-500 ease-smooth hover:-translate-y-[4px] ${tones[tone]} ${className}`}
     >
       {children}
     </Tag>

@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { email, links, site, social } from "@/lib/site";
 import { CalendlyPopup } from "@/components/ui/CalendlyPopup";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import "./globals.css";
 
-const outfit = Outfit({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
-  variable: "--font-outfit",
+  variable: "--font-jakarta",
   // Metric-compatible fallback keeps the pre-swap paint the same size (no CLS).
   adjustFontFallback: true,
 });
@@ -57,9 +57,9 @@ const organizationLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={outfit.variable}>
+    <html lang="en" className={jakarta.variable}>
       <head>
-        {/* Avatars in the hero card load from Unsplash; warm the connection early. */}
+        {/* The hero photo loads from Unsplash; warm the connection early. */}
         <link rel="preconnect" href="https://images.unsplash.com" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }} />
       </head>

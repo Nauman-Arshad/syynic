@@ -32,7 +32,7 @@ export default function WorkPage() {
               <Reveal key={c.slug} as="li" delay={i * 0.07}>
                 <Link href={`/work/${c.slug}`} className="group block h-full">
                   <Card className="flex h-full flex-col p-[0.9rem]">
-                    <div className="relative aspect-[201/90] w-full overflow-hidden rounded-[14px] bg-[#1B1030]">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px] bg-navy-900">
                       <Image
                         src={c.image}
                         alt=""
@@ -48,7 +48,7 @@ export default function WorkPage() {
                       <h2 className="mt-[0.5rem] text-[1.125rem] font-semibold leading-[1.3] tracking-[-0.012em]">{c.title}</h2>
                       <p className="mt-[0.5rem] text-[0.875rem] leading-[1.5] text-ink/70">{c.outcome}</p>
                       <div className="mt-auto flex items-center justify-between pt-[1.1rem]">
-                        <span className="rounded-full bg-lime-300 px-[0.7rem] py-[0.35rem] text-[0.75rem] font-medium text-ink">{c.result}</span>
+                        <span className="rounded-full bg-accent-50 px-[0.7rem] py-[0.35rem] text-[0.75rem] font-semibold text-accent-700 ring-1 ring-accent-100">{c.result}</span>
                         <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-white transition-transform duration-300 group-hover:translate-x-[2px]">
                           <ArrowUpRight className="h-[0.85rem] w-[0.85rem]" strokeWidth={2.2} />
                         </span>

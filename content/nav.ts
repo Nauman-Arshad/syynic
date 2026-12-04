@@ -1,4 +1,4 @@
-import { BookMarked, BookOpen, Briefcase, LayoutGrid, Mail, Newspaper, SearchCheck, Star, Users, type LucideIcon } from "lucide-react";
+import { BookOpen, LayoutGrid, Mail, SearchCheck, Star, Users, type LucideIcon } from "lucide-react";
 import { links } from "@/lib/site";
 import { services } from "./services";
 import { industries } from "./industries";
@@ -36,20 +36,11 @@ export const navLinks: readonly NavLink[] = [
     ],
   },
   {
-    label: "Resources",
-    href: links.resources,
-    children: [
-      { label: "Blog", href: links.blog, icon: Newspaper },
-      { label: "AI Workflow Audit", href: links.audit, icon: SearchCheck },
-      { label: "Guides", href: links.guides, icon: BookMarked },
-    ],
-  },
-  {
     label: "Company",
     href: links.about,
     children: [
       { label: "About", href: links.about, icon: Users },
-      { label: "Careers", href: links.careers, icon: Briefcase },
+      { label: "Free AI Workflow Audit", href: links.audit, icon: SearchCheck },
       { label: "Contact", href: links.contact, icon: Mail },
     ],
   },

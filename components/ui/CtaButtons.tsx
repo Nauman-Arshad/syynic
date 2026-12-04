@@ -21,10 +21,10 @@ export function CtaButtons({
     <div className={`flex flex-wrap items-center gap-x-[1rem] gap-y-4 ${className}`}>
       <a
         href={href}
-        className={`inline-flex items-center gap-[0.45rem] rounded-full px-[1.4rem] py-[0.68rem] text-[0.875rem] font-medium transition-all duration-300 ease-smooth hover:-translate-y-[2px] active:translate-y-0 ${
+        className={`inline-flex items-center gap-[0.45rem] rounded-full px-[1.4rem] py-[0.7rem] text-[0.9375rem] font-semibold transition-all duration-300 ease-smooth hover:-translate-y-[2px] active:translate-y-0 ${
           onDark
-            ? "bg-lime-300 text-ink shadow-[0_14px_30px_-12px_rgba(146,193,49,.9)] hover:bg-lime-200"
-            : "bg-ink text-white shadow-[0_16px_34px_-16px_rgba(0,0,0,.85)] hover:shadow-[0_24px_46px_-18px_rgba(0,0,0,.9)]"
+            ? "bg-accent-500 text-white shadow-accentGlow hover:bg-accent-400"
+            : "bg-accent-600 text-white shadow-accentGlow hover:bg-accent-700"
         }`}
       >
         {primary}
@@ -34,7 +34,7 @@ export function CtaButtons({
         <Link
           href={secondary.href}
           className={`text-[0.875rem] font-medium transition-colors ${
-            onDark ? "text-white/85 hover:text-white" : "text-ink hover:text-ink/70"
+            onDark ? "text-white/85 hover:text-white" : "text-ink hover:text-accent-700"
           }`}
         >
           {secondary.label}

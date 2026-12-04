@@ -1,7 +1,10 @@
-/* Placeholder figures — replace with verified numbers before launch. */
+/*
+ * Track record from the public Upwork profile (see `upworkProfile` in
+ * lib/site.ts). Update these when the profile changes.
+ */
 export const metrics = [
-  { value: "10x", label: "Faster process throughput" },
-  { value: "$4.2m +", label: "Saved in operating costs" },
-  { value: "99.9%", label: "Uptime across shipped products" },
-  { value: "6 wks", label: "Idea to live MVP, on average" },
+  { value: "100%", label: "Job Success score on Upwork" },
+  { value: "$100K+", label: "Earned on Upwork" },
+  { value: "4,778+", label: "Hours delivered for clients" },
+  { value: "28", label: "Client reviews on Upwork" },
 ] as const;

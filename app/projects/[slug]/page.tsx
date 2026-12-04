@@ -29,14 +29,14 @@ export default function ProjectPage({ params }: Params) {
   const p = projectBySlug(params.slug);
   if (!p) notFound();
 
-  const study = "caseStudy" in p && p.caseStudy ? caseStudyBySlug(p.caseStudy) : undefined;
+  const study = p.caseStudy ? caseStudyBySlug(p.caseStudy) : undefined;
   const idx = projects.findIndex((x) => x.slug === p.slug);
   const next = projects[(idx + 1) % projects.length];
   const related = projects.filter((o) => o.slug !== p.slug && o.category === p.category).slice(0, 2);
 
   const meta = [
     { k: "Category", v: p.category },
-    { k: "Timeline", v: p.timeline },
+    { k: "Our role", v: p.role },
     { k: "Stack", v: p.stack.join(", ") },
   ];
 
@@ -61,8 +61,8 @@ export default function ProjectPage({ params }: Params) {
       {/* --------------------------------------------------- hero image */}
       <section className="relative z-20 bg-page">
         <Container>
-          <Reveal className="relative -mt-[2.2rem] aspect-[21/9] w-full overflow-hidden rounded-[22px] bg-[#1B1030] shadow-lift">
-            <Image src={p.image} alt="" fill priority sizes="(max-width: 1024px) 92vw, 1100px" className="object-cover" />
+          <Reveal className="relative mx-auto -mt-[2.2rem] aspect-[4/3] w-full max-w-[680px] overflow-hidden rounded-[22px] bg-navy-900 shadow-lift">
+            <Image src={p.image} alt="" fill priority sizes="(max-width: 768px) 92vw, 680px" className="object-cover" />
           </Reveal>
         </Container>
       </section>
@@ -73,7 +73,7 @@ export default function ProjectPage({ params }: Params) {
           <div className="grid grid-cols-1 gap-[18px] lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
               <Card tone="dark" className="flex h-full flex-col hover:translate-y-0">
-                <p className="text-[0.75rem] font-medium uppercase tracking-[0.14em] text-lime-300">The problem</p>
+                <p className="text-[0.75rem] font-medium uppercase tracking-[0.14em] text-accent-300">The problem</p>
                 <p className="mt-[1rem] text-[1.0625rem] leading-[1.6] text-white/85">{p.problem}</p>
                 <p className="mt-auto pt-[1.6rem] text-[0.75rem] font-medium uppercase tracking-[0.14em] text-white/60">What we built</p>
                 <p className="mt-[0.6rem] text-[0.9375rem] leading-[1.6] text-white/80">{p.summary}</p>
@@ -112,7 +112,7 @@ export default function ProjectPage({ params }: Params) {
                     <p className="mt-[0.3rem] text-[0.875rem] text-ink/70">{study.outcome}</p>
                   </div>
                   <span className="inline-flex shrink-0 items-center gap-[0.4rem] text-[0.875rem] font-medium text-ink">
-                    <span className="rounded-full bg-lime-300 px-[0.7rem] py-[0.35rem] text-[0.75rem]">{study.result}</span>
+                    <span className="rounded-full bg-accent-50 px-[0.7rem] py-[0.35rem] text-[0.75rem] font-semibold text-accent-700 ring-1 ring-accent-100">{study.result}</span>
                     <ArrowUpRight className="h-[0.9rem] w-[0.9rem] transition-transform duration-300 group-hover:translate-x-[2px]" strokeWidth={2.2} />
                   </span>
                 </Card>
