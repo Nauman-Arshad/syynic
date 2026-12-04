@@ -3,8 +3,8 @@ import { work } from "@/lib/images";
 /*
  * Case studies from real engagements. Facts and figures come from the Upwork
  * portfolio and contract history; quotes are word for word from the client's
- * Upwork review. Timelines are the contract dates. Images are the project's
- * own portfolio images from Upwork (see `work` in lib/images.ts).
+ * Upwork review. Timelines are the contract dates. Images are free-licence
+ * photos matched to each brand's field (see `work` in lib/images.ts).
  */
 export type CaseStudy = {
   slug: string;
@@ -38,7 +38,7 @@ export const caseStudies: readonly CaseStudy[] = [
     services: ["custom-software-development", "web-development"],
     timeline: "6 months full-time, then ongoing",
     image: work.cultureShift,
-    imageAlt: "Leadership assessment platform showing self-assessment results scored by part",
+    imageAlt: "A leadership team in a meeting around a laptop",
     challenge:
       "Culture Shift Advisors, a US leadership-development company, had a multi-part leadership framework that lived on paper. Enterprise clients needed to take the assessments online and get scored results.",
     approach: [
@@ -66,7 +66,7 @@ export const caseStudies: readonly CaseStudy[] = [
     services: ["mobile-app-development", "saas-development"],
     timeline: "Feb – May 2026 (MVP phase 1)",
     image: work.cardex,
-    imageAlt: "CARDEX app screens scanning and pricing trading cards",
+    imageAlt: "A hand holding a fan of trading cards",
     challenge:
       "Collectors value cards by searching several price sites by hand. CARDEX wanted an app that recognises a card from the camera and prices it instantly, plus a marketplace that connects collectors.",
     approach: [
@@ -94,7 +94,7 @@ export const caseStudies: readonly CaseStudy[] = [
     services: ["saas-development", "devops-cloud"],
     timeline: "Sep 2024 – Jul 2026",
     image: work.irevise,
-    imageAlt: "The iRevise study hub home page",
+    imageAlt: "A student revising on a laptop",
     challenge:
       "iRevise serves students with revision notes, past exam papers, MCQs, and tutorial videos. It needed one developer to own the product, fix what was fragile, and keep shipping.",
     approach: [
@@ -122,7 +122,7 @@ export const caseStudies: readonly CaseStudy[] = [
     services: ["saas-development", "ai-automations"],
     timeline: "May 2025 – Jan 2026",
     image: work.bodygood,
-    imageAlt: "The Body Good Studio website",
+    imageAlt: "A doctor consulting a patient by video call",
     challenge:
       "Body Good Studio runs physician-led GLP-1 care online. Every step of the patient journey, from intake to monthly refills, had to work digitally and hand off cleanly between patients, clinicians, insurers, and pharmacies.",
     approach: [

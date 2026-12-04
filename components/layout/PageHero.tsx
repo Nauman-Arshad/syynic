@@ -26,7 +26,7 @@ export function PageHero({
         <div className="absolute inset-0 bg-hero-grid bg-grid [mask-image:radial-gradient(70%_80%_at_70%_0%,#000_25%,transparent_100%)]" />
       </div>
 
-      <Container className="relative z-10 pb-[4.4rem] pt-[128px] sm:pt-[140px] lg:pb-[5.4rem] lg:pt-[169px]">
+      <Container className="relative z-10 pb-[3.5rem] pt-[108px] sm:pt-[120px] lg:pb-[4.5rem] lg:pt-[140px]">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
           <div className={aside ? "lg:col-span-7" : "lg:col-span-8"}>
             {eyebrow && (
@@ -35,7 +35,7 @@ export function PageHero({
               </Reveal>
             )}
             <Reveal delay={0.12}>
-              <h1 className="mt-[0.9rem] max-w-[18ch] text-[2.4rem] font-semibold leading-[1.08] tracking-[-0.035em] sm:text-[3.1rem]">
+              <h1 className="mt-[0.9rem] max-w-[20ch] text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em] sm:text-[2.5rem] lg:text-[2.875rem]">
                 {title}
               </h1>
             </Reveal>

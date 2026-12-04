@@ -18,12 +18,12 @@ export function Steps() {
   const { on, from } = useReveal();
 
   return (
-    <section id="process" className="bg-page py-[96px]">
+    <section id="process" className="bg-page py-[64px] sm:py-[96px]">
       <Container>
         <SectionHeading
           muted="From first call to production"
           solid="in three clear phases"
-          className="mb-[56px]"
+          className="mb-10 sm:mb-14"
         />
 
         <m.ol
@@ -31,12 +31,12 @@ export function Steps() {
           {...on("show")}
           viewport={{ once: true, amount: 0.1 }}
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12 } } }}
-          className="relative grid grid-cols-1 gap-5 md:grid-cols-3"
+          className="relative grid grid-cols-1 gap-5 lg:grid-cols-3"
         >
           {/* connector behind the number badges */}
           <span
             aria-hidden
-            className="absolute left-[16%] right-[16%] top-[3.1rem] hidden border-t-2 border-dashed border-accent-200 md:block"
+            className="absolute left-[16%] right-[16%] top-[3.1rem] hidden border-t-2 border-dashed border-accent-200 lg:block"
           />
 
           {steps.map((s, i) => {

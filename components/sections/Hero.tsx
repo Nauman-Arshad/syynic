@@ -40,11 +40,11 @@ export function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-navy-950 via-navy-950/70 to-transparent" />
       </div>
 
-      <Container className="relative flex w-full flex-1 flex-col pb-[8.5rem] pt-[132px] sm:pt-[150px] lg:pb-[9rem]">
-        <div className="my-auto max-w-[42rem] py-10">
+      <Container className="relative flex w-full flex-1 flex-col pb-[7.5rem] pt-[100px] sm:pt-[112px] lg:pb-[8rem] lg:pt-[120px]">
+        <div className="my-auto max-w-[40rem] py-6 lg:py-8">
           <p
             style={{ animationDelay: "0.05s" }}
-            className="animate-rise inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[0.8125rem] font-medium text-white/90 backdrop-blur-md"
+            className="animate-rise inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[0.75rem] font-medium text-white/90 backdrop-blur-md sm:px-3.5 sm:text-[0.8125rem]"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-accent-400 shadow-[0_0_0_4px_rgba(94,149,248,.25)]" />
             {hero.eyebrow}
@@ -52,7 +52,7 @@ export function Hero() {
 
           <h1
             style={{ animationDelay: "0.12s" }}
-            className="animate-rise mt-6 max-w-[15ch] text-[2.75rem] font-semibold leading-[1.03] tracking-[-0.035em] sm:text-[3.75rem] lg:text-[4.5rem]"
+            className="animate-rise mt-5 max-w-[17ch] text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.03em] sm:text-[2.875rem] lg:text-[3.25rem] xl:text-[3.5rem]"
           >
             {lead}{" "}
             <span className="bg-gradient-to-r from-accent-300 to-accent-400 bg-clip-text text-transparent">
@@ -62,15 +62,15 @@ export function Hero() {
 
           <p
             style={{ animationDelay: "0.21s" }}
-            className="animate-rise mt-6 max-w-[36rem] text-[1.0625rem] leading-[1.7] text-white/80 sm:text-[1.1875rem]"
+            className="animate-rise mt-5 max-w-[34rem] text-[1rem] leading-[1.65] text-white/80 sm:text-[1.0625rem]"
           >
             {hero.subheadline}
           </p>
 
-          <div style={{ animationDelay: "0.3s" }} className="animate-rise mt-9 flex flex-wrap items-center gap-3">
+          <div style={{ animationDelay: "0.3s" }} className="animate-rise mt-7 flex flex-wrap items-center gap-3">
             <a
               href={links.bookCall}
-              className="group inline-flex items-center gap-2 rounded-full bg-accent-500 px-6 py-3.5 text-[1rem] font-semibold text-white shadow-accentGlow transition-all duration-300 ease-smooth hover:-translate-y-[2px] hover:bg-accent-400 active:translate-y-0"
+              className="group inline-flex items-center gap-2 rounded-full bg-accent-500 px-5 py-3 text-[0.9375rem] font-semibold sm:px-6 sm:text-[1rem] text-white shadow-accentGlow transition-all duration-300 ease-smooth hover:-translate-y-[2px] hover:bg-accent-400 active:translate-y-0"
             >
               {hero.primaryCta}
               <ArrowRight
@@ -80,7 +80,7 @@ export function Hero() {
             </a>
             <a
               href={links.work}
-              className="inline-flex items-center rounded-full border border-white/25 bg-white/5 px-6 py-3.5 text-[1rem] font-medium text-white backdrop-blur-md transition-colors duration-300 hover:border-white/40 hover:bg-white/15"
+              className="inline-flex items-center rounded-full border border-white/25 bg-white/5 px-5 py-3 text-[0.9375rem] font-medium sm:px-6 sm:text-[1rem] text-white backdrop-blur-md transition-colors duration-300 hover:border-white/40 hover:bg-white/15"
             >
               {hero.secondaryCta}
             </a>
@@ -90,13 +90,13 @@ export function Hero() {
           <a
             href={links.reviews}
             style={{ animationDelay: "0.4s" }}
-            className="animate-rise group mt-10 inline-flex items-center gap-3.5 rounded-[16px] border border-white/15 bg-white/[.07] py-2.5 pl-2.5 pr-4 backdrop-blur-md transition-colors duration-300 hover:bg-white/[.12]"
+            className="animate-rise group mt-8 inline-flex items-center gap-3.5 rounded-[16px] border border-white/15 bg-white/[.07] py-2.5 pl-2.5 pr-4 backdrop-blur-md transition-colors duration-300 hover:bg-white/[.12]"
           >
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[12px] bg-[#14A800] text-white">
               <BadgeCheck className="h-5 w-5" strokeWidth={2.2} />
             </span>
             <span>
-              <span className="flex items-center gap-2">
+              <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span className="text-[0.9375rem] font-semibold text-white">{heroProof.badge}</span>
                 <Stars size={13} />
               </span>

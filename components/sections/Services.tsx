@@ -100,12 +100,12 @@ export function Services() {
   const tones = serviceTones(featured);
 
   return (
-    <section id="services" className="bg-white py-[96px]">
+    <section id="services" className="bg-white py-[64px] sm:py-[96px]">
       <Container>
         <SectionHeading
           muted="How we turn technology"
           solid="into measurable growth"
-          className="mb-[48px]"
+          className="mb-8 sm:mb-12"
         />
 
         <m.ul
@@ -113,7 +113,7 @@ export function Services() {
           {...on("show")}
           viewport={{ once: true, amount: 0.05 }}
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12 } } }}
-          className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3 md:gap-[18px]"
+          className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[18px]"
         >
           {featured.map((card, i) => {
             const tone = tones[i];

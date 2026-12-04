@@ -19,7 +19,7 @@ export function WhyUs() {
   const { on, from } = useReveal();
 
   return (
-    <section id="why-us" className="bg-white py-[96px]">
+    <section id="why-us" className="bg-white py-[64px] sm:py-[96px]">
       <Container>
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* ---------------------------------------------------------- photo */}
@@ -30,7 +30,7 @@ export function WhyUs() {
             transition={{ duration: 0.8, ease: EASE }}
             className="relative lg:col-span-5"
           >
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-navy-900 shadow-lift">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] bg-navy-900 shadow-lift sm:aspect-[16/10] lg:aspect-[4/5]">
               <Image
                 src={photos.whyUs}
                 alt={whyUsPhoto.alt}

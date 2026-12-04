@@ -8,30 +8,31 @@
  * that uses it follows.
  */
 
-/**
- * Project images from the Upwork portfolio, stored in /public/images/work.
- * Upwork only serves these at 690 x 518 (4:3), so pages show them at 4:3 and
- * no wider than about 680px; replace a file with a larger export of the same
- * name to sharpen it everywhere.
- */
-export const work = {
-  cultureShift: "/images/work/culture-shift.png",
-  cardex: "/images/work/cardex.png",
-  irevise: "/images/work/irevise.png",
-  bodygood: "/images/work/bodygood.png",
-  zarlo: "/images/work/zarlo.png",
-  prospectingAgent: "/images/work/prospecting-agent.png",
-  bgsEmail: "/images/work/bgs-email.png",
-  prospectDesk: "/images/work/prospect-desk.png",
-  autohdr: "/images/work/autohdr.png",
-  telehealth: "/images/work/telehealth.png",
-  mysmsf: "/images/work/mysmsf.png",
-  sousChef: "/images/work/sous-chef.jpg",
-  teleport: "/images/work/teleport.png",
-} as const;
-
 const unsplash = (id: string, width = 2000) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=80`;
+
+/**
+ * One photo per case study and portfolio project, chosen to match each
+ * brand's field (trading cards for CARDEX, interiors for AutoHDR, and so on).
+ * All are free-licence Unsplash photos at 2,400px+ so they stay sharp in
+ * full-width banners.
+ */
+export const work = {
+  cultureShift: unsplash("photo-1622675205169-901710ac8643"), // team meeting round a laptop
+  cardex: unsplash("photo-1616196334218-caffdc9b2317"), // hand holding a fan of trading cards
+  irevise: unsplash("photo-1541178735493-479c1a27ed24"), // student working at a laptop
+  bodygood: unsplash("photo-1758691462743-f9fc9e430d39"), // doctor consulting a patient by video call
+  zarlo: unsplash("photo-1770013413878-2530e2c3d82b"), // seller checking an order beside parcels
+  suredone: unsplash("photo-1580674285054-bed31e145f59"), // shipping boxes stacked in a delivery van
+  prospectingAgent: unsplash("photo-1517245386807-bb43f82c33c4"), // sales conversation over a laptop
+  bgsEmail: unsplash("photo-1714079761488-e0c9b9ac4138"), // support agent with headset at a laptop
+  prospectDesk: unsplash("photo-1460925895917-afdab827c52f"), // analytics dashboard on a laptop
+  autohdr: unsplash("photo-1560448204-e02f11c3d0e2"), // bright real estate living room
+  telehealth: unsplash("photo-1576091160550-2173dba999ef"), // clinician on a laptop with stethoscope
+  mysmsf: unsplash("photo-1633158829585-23ba8f7c8caf"), // hands stacking coins
+  sousChef: unsplash("photo-1716816211590-c15a328a5ff0"), // spread of cooking spices
+  teleport: unsplash("photo-1704283860614-803aa8be7993"), // 3D printer mid-print
+} as const;
 
 export const photos = {
   /* ---------------------------------------------------------- home page */

@@ -61,8 +61,8 @@ export default function ProjectPage({ params }: Params) {
       {/* --------------------------------------------------- hero image */}
       <section className="relative z-20 bg-page">
         <Container>
-          <Reveal className="relative mx-auto -mt-[2.2rem] aspect-[4/3] w-full max-w-[680px] overflow-hidden rounded-[22px] bg-navy-900 shadow-lift">
-            <Image src={p.image} alt="" fill priority sizes="(max-width: 768px) 92vw, 680px" className="object-cover" />
+          <Reveal className="relative -mt-[2.2rem] aspect-[16/10] w-full overflow-hidden rounded-[22px] bg-navy-900 shadow-lift sm:aspect-[21/9]">
+            <Image src={p.image} alt="" fill priority sizes="(max-width: 1024px) 92vw, 1100px" className="object-cover" />
           </Reveal>
         </Container>
       </section>

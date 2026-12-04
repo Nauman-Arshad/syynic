@@ -30,10 +30,10 @@ export function Footer() {
           {...on({ opacity: 1, y: 0 })}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.75, ease: EASE }}
-          className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8"
+          className="grid grid-cols-1 gap-12 xl:grid-cols-12 xl:gap-8"
         >
           {/* -------------------------------------------------- newsletter */}
-          <div id="contact" className="scroll-mt-24 lg:col-span-4">
+          <div id="contact" className="scroll-mt-24 xl:col-span-4">
             <h2 className="max-w-[16ch] text-[1.6rem] font-semibold leading-[1.2] tracking-[-0.025em] text-white">
               {footerCta.heading}
             </h2>
@@ -74,7 +74,7 @@ export function Footer() {
           </div>
 
           {/* ----------------------------------------------- link columns */}
-          <nav className="grid grid-cols-2 gap-x-6 gap-y-10 sm:flex sm:justify-between sm:gap-x-10 lg:col-span-8">
+          <nav className="grid grid-cols-2 gap-x-6 gap-y-10 sm:flex sm:justify-between sm:gap-x-10 xl:col-span-8">
             {footerColumns.map((col, ci) => (
               <div key={col.heading}>
                 <h3 className="text-[0.9375rem] font-semibold tracking-[-0.01em] text-white">

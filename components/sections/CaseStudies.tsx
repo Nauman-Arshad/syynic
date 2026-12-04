@@ -16,16 +16,16 @@ export function CaseStudies() {
   const { on, from } = useReveal();
 
   return (
-    <section id="work" className="bg-page pb-[96px] pt-[104px] sm:pt-[128px]">
+    <section id="work" className="bg-page pb-[64px] pt-[96px] sm:pb-[96px] sm:pt-[128px]">
       <Container>
-        <SectionHeading muted="Selected work" solid="Outcomes we have shipped" className="mb-[48px]" />
+        <SectionHeading muted="Selected work" solid="Outcomes we have shipped" className="mb-8 sm:mb-12" />
 
         <m.ul
           initial={from("hidden")}
           {...on("show")}
           viewport={{ once: true, amount: 0.05 }}
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.09 } } }}
-          className="grid grid-cols-1 gap-[18px] sm:grid-cols-2 lg:grid-cols-4"
+          className="grid grid-cols-1 gap-[18px] sm:grid-cols-2 xl:grid-cols-4"
         >
           {caseStudies.map((c) => (
             <m.li

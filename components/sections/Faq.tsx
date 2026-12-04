@@ -17,7 +17,7 @@ export function Faq() {
   const { on, from } = useReveal();
 
   return (
-    <section id="faq" className="bg-white py-[96px]">
+    <section id="faq" className="bg-white py-[64px] sm:py-[96px]">
       <Container>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
           {/* ----------------------------------------------------- intro */}

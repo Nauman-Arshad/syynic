@@ -32,9 +32,9 @@ export function Testimonials({ embedded = false }: { embedded?: boolean }) {
   const list = embedded ? testimonials : testimonials.slice(0, HOME_COUNT);
 
   return (
-    <section id="reviews" aria-label="Client reviews" className={`bg-page ${embedded ? "py-[3.6rem]" : "py-[96px]"}`}>
+    <section id="reviews" aria-label="Client reviews" className={`bg-page ${embedded ? "py-[3.6rem]" : "py-[64px] sm:py-[96px]"}`}>
       <Container>
-        {!embedded && <SectionHeading muted="What clients say" solid="in their own words" className="mb-[48px]" />}
+        {!embedded && <SectionHeading muted="What clients say" solid="in their own words" className="mb-8 sm:mb-12" />}
         <m.ul
           initial={from("hidden")}
           {...on("show")}

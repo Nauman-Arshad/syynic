@@ -1,4 +1,4 @@
-import { photos, work } from "@/lib/images";
+import { work } from "@/lib/images";
 
 export type ProjectCategory = "AI" | "SaaS" | "Web";
 
@@ -6,9 +6,8 @@ export type ProjectCategory = "AI" | "SaaS" | "Web";
  * Project gallery: the products and systems themselves, one card per build.
  * Case studies (content/case-studies.ts) tell the outcome story; projects
  * show what was built. Every entry is a real build from the Upwork portfolio;
- * `role` is the role held on it. Images are the portfolio images from Upwork
- * (see `work` in lib/images.ts); SureDone uses a stock photo because its
- * portfolio image is a mock-up labelled with fictional data.
+ * `role` is the role held on it. Images are free-licence photos matched to
+ * each brand's field (see `work` in lib/images.ts).
  */
 export const projectsIntro = {
   eyebrow: "Projects",
@@ -61,7 +60,7 @@ export const projects: readonly Project[] = [
     category: "AI",
     stack: ["LLM workflows", "AI agents", "eBay API", "Marketplace APIs"],
     role: "AI engineer and automation expert",
-    image: photos.warehouse,
+    image: work.suredone,
     summary:
       "SureDone is an e-commerce operations platform that Amazon, eBay, and Walmart sellers use to manage 100M+ SKUs. We built the AI and LLM workflows behind Taska, its AI listing assistant.",
     highlights: [
