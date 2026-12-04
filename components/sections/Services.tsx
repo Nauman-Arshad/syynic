@@ -13,18 +13,21 @@ import { links } from "@/lib/site";
 import { ArrowUpRight } from "lucide-react";
 
 
-/** White neumorphic disc that holds the outer cards' glyphs. */
-function IconDisc({ children }: { children: React.ReactNode }) {
+/** Rounded icon chip: pale blue on light cards, translucent white on navy. */
+function IconChip({ dark, children }: { dark: boolean; children: React.ReactNode }) {
   return (
-    <div className="relative grid h-[5.9rem] w-[5.9rem] place-items-center">
-      <span className="absolute inset-[2px] rounded-full bg-white/80 blur-[7px]" />
-      <span className="absolute inset-[6px] rounded-full bg-gradient-to-b from-white to-[#F1F2F3] shadow-[inset_0_1px_0_#fff,0_10px_22px_-10px_rgba(16,24,40,.28),0_2px_5px_rgba(16,24,40,.06)] ring-1 ring-black/[.04]" />
-      <span className="relative text-ink">{children}</span>
-    </div>
+    <span
+      className={`grid h-12 w-12 place-items-center rounded-[14px] ring-1 ${
+        dark ? "bg-white/[.08] text-accent-300 ring-white/10" : "bg-accent-50 text-accent-600 ring-accent-100"
+      }`}
+    >
+      {children}
+    </span>
   );
 }
 
 /* ------------------------------------------------------- lime bar chart -- */
+/* Decorative bars; the pill figures are real (iRevise case study). */
 
 const BARS = [
   { h: 34, delay: 0.05 },
@@ -40,8 +43,8 @@ function AfterChart() {
   return (
     <div className="relative h-[8.28rem] w-full select-none">
       {/* rotated axis caption */}
-      <span className="absolute bottom-[16px] left-0 origin-bottom-left -rotate-90 text-[0.75rem] font-semibold tracking-[0.14em] text-ink/85">
-        AFTER
+      <span className="absolute bottom-[16px] left-0 origin-bottom-left -rotate-90 text-[0.75rem] font-semibold tracking-[0.14em] text-accent-700">
+        GROWTH
       </span>
 
       {/* pill labels */}
@@ -50,22 +53,23 @@ function AfterChart() {
         {...on({ opacity: 1, y: 0 })}
         viewport={{ once: true }}
         transition={{ duration: 0.5, delay: 0.35, ease: EASE }}
-        className="absolute left-1/2 top-0 -translate-x-1/2 rounded-full bg-white/85 px-2.5 py-[5px] text-[0.75rem] font-medium text-ink shadow-[0_6px_14px_-8px_rgba(16,24,40,.4)]"
+        className="absolute left-1/2 top-0 z-10 -translate-x-1/2 rounded-full bg-white px-2.5 py-[5px] text-[0.75rem] font-semibold text-accent-700 shadow-[0_6px_14px_-8px_rgba(11,20,38,.35)]"
       >
-        10x Throughput
+        56%+ paid conversion
       </m.span>
       <m.span
         initial={from({ opacity: 0, y: -8 })}
         {...on({ opacity: 1, y: 0 })}
         viewport={{ once: true }}
         transition={{ duration: 0.5, delay: 0.48, ease: EASE }}
-        className="absolute right-0 top-[62px] rounded-full bg-white/85 px-2.5 py-[5px] text-[0.75rem] font-medium text-ink shadow-[0_6px_14px_-8px_rgba(16,24,40,.4)]"
+        className="absolute right-0 top-[62px] z-10 rounded-full bg-white px-2.5 py-[5px] text-[0.75rem] font-semibold text-accent-700 shadow-[0_6px_14px_-8px_rgba(11,20,38,.35)]"
       >
-        −60% Cost
+        iRevise SaaS
       </m.span>
 
-      {/* bars */}
-      <div className="absolute inset-x-[14px] bottom-[14px] flex items-end justify-between gap-[9px]">
+      {/* bars: the box needs a top as well as a bottom, or it has no height and
+          the percentage bar heights resolve to zero */}
+      <div className="absolute inset-x-[14px] bottom-[14px] top-[30px] flex items-end justify-between gap-[9px]">
         {BARS.map((b, i) => (
           <m.span
             key={i}
@@ -74,13 +78,13 @@ function AfterChart() {
             viewport={{ once: true, amount: 0.6 }}
             transition={{ duration: 0.75, delay: b.delay, ease: EASE }}
             style={{ height: `${b.h}%` }}
-            className="w-full rounded-t-[6px] bg-white/75 shadow-[inset_0_1px_0_#fff,0_1px_2px_rgba(80,110,40,.14)]"
+            className="w-full rounded-t-[6px] bg-gradient-to-t from-accent-500 to-accent-400"
           />
         ))}
       </div>
 
       {/* baseline */}
-      <span className="absolute inset-x-[10px] bottom-[13px] h-px bg-ink/15" />
+      <span className="absolute inset-x-[10px] bottom-[13px] h-px bg-accent-700/20" />
     </div>
   );
 }
@@ -96,18 +100,18 @@ export function Services() {
   const tones = serviceTones(featured);
 
   return (
-    <section id="services" className="bg-page pb-[55px] pt-[120px] sm:pt-[171px]">
+    <section id="services" className="bg-white py-[96px]">
       <Container>
         <SectionHeading
           muted="How we turn technology"
           solid="into measurable growth"
-          className="mb-[36px]"
+          className="mb-[48px]"
         />
 
         <m.ul
           initial={from("hidden")}
           {...on("show")}
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 0.05 }}
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12 } } }}
           className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3 md:gap-[18px]"
         >
@@ -128,19 +132,21 @@ export function Services() {
               >
                 <Card tone={tone} className="flex h-full flex-col">
                   {/* -------------------------------------------- top artwork */}
-                  <div className="mb-[1.15rem] grid min-h-[8.28rem] flex-1 place-items-center">
-                    {lime ? (
+                  {lime ? (
+                    <div className="mb-[1.25rem] grid min-h-[8.28rem] place-items-center">
                       <AfterChart />
-                    ) : (
-                      <IconDisc>
-                        <Icon className="h-[2.1rem] w-[2.1rem]" strokeWidth={1.7} />
-                      </IconDisc>
-                    )}
-                  </div>
+                    </div>
+                  ) : (
+                    <div className="mb-[1.25rem]">
+                      <IconChip dark={dark}>
+                        <Icon className="h-[1.35rem] w-[1.35rem]" strokeWidth={1.8} />
+                      </IconChip>
+                    </div>
+                  )}
 
                   {/* ------------------------------------------------- content */}
-                  <h3 className="text-[1rem] font-semibold tracking-[-0.012em]">{card.title}</h3>
-                  <p className={`mt-[0.5rem] max-w-[38ch] text-[0.875rem] leading-[1.5] ${dark ? "text-white/78" : "text-ink/70"}`}>
+                  <h3 className="text-[1.0625rem] font-semibold tracking-[-0.015em]">{card.title}</h3>
+                  <p className={`mt-[0.5rem] max-w-[38ch] text-[0.875rem] leading-[1.5] ${dark ? "text-white/72" : "text-muted"}`}>
                     {card.summary}
                   </p>
 
@@ -149,7 +155,7 @@ export function Services() {
                       <li key={b} className="flex items-start gap-2.5">
                         <CheckCircle2
                           className={`mt-[0.1rem] h-[0.86rem] w-[0.86rem] shrink-0 ${
-                            dark ? "text-white/50" : lime ? "text-ink/45" : "text-ink/30"
+                            dark ? "text-accent-300" : "text-accent-600"
                           }`}
                           strokeWidth={1.6}
                         />
@@ -160,8 +166,8 @@ export function Services() {
 
                   <a
                     href={`/services/${card.slug}`}
-                    className={`mt-[1.1rem] inline-flex items-center gap-[0.4rem] text-[0.875rem] font-medium transition-colors ${
-                      dark ? "text-white hover:text-white/70" : "text-ink hover:text-ink/70"
+                    className={`mt-auto inline-flex items-center gap-[0.4rem] pt-[1.25rem] text-[0.875rem] font-semibold transition-colors ${
+                      dark ? "text-white hover:text-accent-300" : "text-accent-700 hover:text-accent-600"
                     }`}
                   >
                     Learn more<span className="sr-only"> about {card.title}</span>
@@ -182,7 +188,7 @@ export function Services() {
         >
           <a
             href={links.services}
-            className="group inline-flex items-center gap-[0.45rem] text-[0.9375rem] font-medium text-ink transition-colors hover:text-ink/70"
+            className="group inline-flex items-center gap-[0.45rem] rounded-full px-5 py-2.5 text-[0.9375rem] font-semibold text-accent-700 ring-1 ring-accent-200 transition-colors hover:bg-accent-50"
           >
             See all {services.length} services
             <ArrowUpRight className="h-[0.85rem] w-[0.85rem] transition-transform duration-300 ease-smooth group-hover:translate-x-[2px]" strokeWidth={2.4} />

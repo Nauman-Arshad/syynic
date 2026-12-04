@@ -2,8 +2,8 @@ import React from "react";
 import { Reveal } from "./Reveal";
 
 /**
- * The page's recurring two-tier heading: a muted grey first line stacked over a
- * near-black second line, both centred. 32px / 48px leading in the comp.
+ * The page's recurring two-tier heading: a muted slate first line stacked over
+ * an ink second line, both centred.
  */
 export function SectionHeading({
   muted,
@@ -17,8 +17,8 @@ export function SectionHeading({
   return (
     <div className={`text-center ${className}`}>
       <Reveal>
-        <h2 className="text-[2rem] font-medium leading-[1.5] tracking-[-0.018em]">
-          <span className="block text-[#9C9FA2]">{muted}</span>
+        <h2 className="text-[1.9rem] font-semibold leading-[1.25] tracking-[-0.025em] sm:text-[2.4rem]">
+          <span className="block text-muted-soft">{muted}</span>
           <span className="block text-ink">{solid}</span>
         </h2>
       </Reveal>
@@ -39,7 +39,7 @@ export function DisplayHeading({
   return (
     <Reveal className={className}>
       <h2
-        className={`text-center text-[2.125rem] font-medium leading-[1.2] tracking-[-0.022em] ${
+        className={`text-center text-[1.9rem] font-semibold leading-[1.2] tracking-[-0.025em] sm:text-[2.4rem] ${
           tone === "gradient" ? "heading-gradient" : "text-ink"
         }`}
       >

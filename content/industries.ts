@@ -37,7 +37,7 @@ export const industries: readonly Industry[] = [
       "Intake, reminder, and follow-up workflows with audit trails",
       "HIPAA-aligned infrastructure, retention policies, and access controls",
     ],
-    caseStudy: "dental-voice-agent",
+    caseStudy: "bodygood-telehealth",
   },
   {
     slug: "finance-accounting",
@@ -92,7 +92,7 @@ export const industries: readonly Industry[] = [
       "Cloud infrastructure, CI/CD, and monitoring from the first sprint",
       "AI-native product features backed by evaluation and guardrails",
     ],
-    caseStudy: "logistics-saas-mvp",
+    caseStudy: "irevise-edtech-saas",
   },
   {
     slug: "ecommerce",
@@ -111,7 +111,6 @@ export const industries: readonly Industry[] = [
       "Returns, refunds, and fraud-review workflows with human approval steps",
       "Headless storefronts and landing pages built to Core Web Vitals",
     ],
-    caseStudy: "ai-support-ecommerce",
   },
   {
     slug: "logistics",
@@ -130,7 +129,6 @@ export const industries: readonly Industry[] = [
       "Document extraction for bills of lading, PODs, job sheets, and invoices",
       "Route, crew, and capacity optimisation with human override",
     ],
-    caseStudy: "logistics-saas-mvp",
   },
 ];
 

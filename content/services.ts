@@ -1,4 +1,4 @@
-import { images } from "@/lib/images";
+import { photos } from "@/lib/images";
 
 export type ServiceFaq = { q: string; a: string };
 export type ServiceStep = { title: string; body: string };
@@ -41,7 +41,7 @@ export const services = [
     headline: "Put the repetitive half of your operation on autopilot.",
     intro:
       "We design AI workflows that do real work inside your existing systems: answering customers, qualifying leads, moving data between tools, and escalating to a person only when it matters. Every automation ships with guardrails, logs, and a handover your team can own.",
-    image: images.stepOne,
+    image: photos.workflow,
     imageAlt: "A human hand and a robotic hand reaching toward each other",
     deliverables: [
       { title: "Workflow design", body: "Every step of the process mapped, with the decision points, exceptions, and handoffs an automation has to respect." },
@@ -82,7 +82,7 @@ export const services = [
     headline: "An agent that handles the conversation, and knows when not to.",
     intro:
       "We build AI agents that talk to customers and staff over voice, chat, and email, take real actions in your systems, and escalate cleanly when a person is needed. Each one is tested against your edge cases and shipped with the evaluations and monitoring to keep it honest.",
-    image: images.stepTwo,
+    image: photos.agents,
     imageAlt: "A robotic hand holding up a smartphone",
     deliverables: [
       { title: "Voice and chat agents", body: "Agents that book, qualify, answer, and route, with natural turn-taking and your tone of voice." },
@@ -123,7 +123,7 @@ export const services = [
     headline: "Software shaped to your process, built to outlast the people who commissioned it.",
     intro:
       "Off-the-shelf tools fit most of your workflow and fight the rest. We build the systems that fill the gap: operations dashboards, customer portals, scheduling and quoting tools, and integrations that make your existing software work as one.",
-    image: images.stepThree,
+    image: photos.codeDesk,
     imageAlt: "A dark call-routing device with a red indicator light",
     deliverables: [
       { title: "Discovery and specification", body: "Interviews, process mapping, and a written spec with screens and data model, agreed before build." },
@@ -165,7 +165,7 @@ export const services = [
     headline: "Ship a product your customers pay for, on architecture that lasts.",
     intro:
       "A dedicated senior team takes your product from idea or prototype to paying users, then keeps shipping. Authentication, billing, multi-tenant data, admin tooling, and cloud infrastructure are built in from the first sprint, so growth never forces a rebuild.",
-    image: images.stepTwo,
+    image: photos.presentation,
     imageAlt: "A robotic hand holding up a smartphone",
     deliverables: [
       { title: "Product and architecture", body: "Discovery, user flows, data model, and a system design reviewed before the first line of code." },
@@ -206,7 +206,7 @@ export const services = [
     headline: "A web presence that earns its place in the sales process.",
     intro:
       "We design and build marketing sites and web apps that load in under a second, rank for the searches that matter, and turn visitors into booked calls. Design and engineering sit on the same team, so what gets approved in Figma is what ships.",
-    image: images.stepThree,
+    image: photos.codeClose,
     imageAlt: "A dark call-routing device with a red indicator light",
     deliverables: [
       { title: "Strategy and design", body: "Positioning, page structure, and high-fidelity design built around one conversion path." },
@@ -247,7 +247,7 @@ export const services = [
     headline: "An app your customers keep on their home screen.",
     intro:
       "We design and build mobile apps for customers and field teams: onboarding that converts, performance that feels native, and the offline, notification, and payment plumbing that makes an app useful every day. Store submission and release management are part of the job.",
-    image: images.stepTwo,
+    image: photos.pairing,
     imageAlt: "A robotic hand holding up a smartphone",
     deliverables: [
       { title: "Product and UX", body: "Flows, wireframes, and high-fidelity screens for both platforms, tested with real users before build." },
@@ -288,7 +288,7 @@ export const services = [
     headline: "Infrastructure that gets out of the way of shipping.",
     intro:
       "We set up and run the cloud foundation under your product: environments defined in code, pipelines that deploy safely on every merge, observability that catches problems before customers do, and cost controls that keep the bill predictable as you scale.",
-    image: images.stepOne,
+    image: photos.infra,
     imageAlt: "A human hand and a robotic hand reaching toward each other",
     deliverables: [
       { title: "Cloud architecture", body: "Accounts, networks, environments, and security baselines defined in code and reviewed against best practice." },
@@ -305,7 +305,7 @@ export const services = [
     outcomes: [
       { value: "2–4 wks", label: "To a reproducible foundation" },
       { value: "Daily", label: "Deploys without a change window" },
-      { value: "−30%", label: "Typical cloud spend reduction" },
+      { value: "Yours", label: "Infrastructure as code you own" },
     ],
     faqs: [
       { q: "Which clouds do you work with?", a: "AWS, Google Cloud, and Azure, plus managed platforms like Vercel and Fly when they fit. We choose for your workload and team, not our preference." },
@@ -329,7 +329,7 @@ export const services = [
     headline: "Replace the system everyone is afraid to touch, one safe step at a time.",
     intro:
       "Old software is expensive to change, hard to hire for, and risky to leave alone. We modernize it incrementally: understand it, put tests around it, move it piece by piece to a modern stack and cloud infrastructure, and keep the business running the whole way through.",
-    image: images.stepThree,
+    image: photos.codeDark,
     imageAlt: "A dark call-routing device with a red indicator light",
     deliverables: [
       { title: "Assessment", body: "Code, data, and infrastructure reviewed, with a risk map and a phased plan you can budget against." },
@@ -346,7 +346,7 @@ export const services = [
     outcomes: [
       { value: "0", label: "Big-bang cutovers" },
       { value: "Every sprint", label: "Working improvements shipped" },
-      { value: "−40%", label: "Typical maintenance cost reduction" },
+      { value: "Zero", label: "Downtime-driven rewrites" },
     ],
     faqs: [
       { q: "Do we have to rewrite everything?", a: "Almost never. We rewrite what blocks you, wrap what works, and retire what nobody uses. A full rewrite is the last option, not the first." },
@@ -370,7 +370,7 @@ export const services = [
     headline: "AI features grounded in your data, measured against your metrics.",
     intro:
       "We build machine learning and AI capabilities into your product and operations: demand forecasting, lead scoring, recommendations, semantic search, document understanding, and computer vision. Every project starts with the metric it should move and ends with a monitored model in production.",
-    image: images.stepOne,
+    image: photos.workshop,
     imageAlt: "A human hand and a robotic hand reaching toward each other",
     deliverables: [
       { title: "Data foundation", body: "Pipelines, cleaning, labelling, and feature engineering so models train on data you can trust." },
@@ -411,7 +411,7 @@ export const services = [
     headline: "Native apps on both platforms, from a codebase your web team already understands.",
     intro:
       "React Native lets one team ship iOS and Android apps that share code, components, and business logic with your web product. We build them with native performance in mind, drop to platform code where it matters, and set up over-the-air updates so small fixes reach users in minutes.",
-    image: images.stepTwo,
+    image: photos.laughing,
     imageAlt: "A robotic hand holding up a smartphone",
     deliverables: [
       { title: "App architecture", body: "Navigation, state, offline data, and a shared component library set up for long-term maintainability." },
@@ -452,7 +452,7 @@ export const services = [
     headline: "Systems that talk to each other, so your team does not have to copy and paste.",
     intro:
       "Most companies run on a dozen tools that almost connect. We build the integrations that close the gap: two-way CRM syncs, billing and support hooks, partner APIs, and the custom middleware that keeps every record consistent without manual re-entry.",
-    image: images.stepOne,
+    image: photos.office,
     imageAlt: "A human hand and a robotic hand reaching toward each other",
     deliverables: [
       { title: "Integration map", body: "Every system, field, and direction of flow documented, with the source of truth decided for each record." },
@@ -493,7 +493,7 @@ export const services = [
     headline: "Design that makes the product feel simpler than it is.",
     intro:
       "We design digital products from research to pixel-perfect interfaces: understanding your users, mapping their journeys, and crafting flows and screens that convert and retain. Because our designers work alongside engineers, what is approved in Figma is what ships.",
-    image: images.stepThree,
+    image: photos.whiteboard,
     imageAlt: "A dark call-routing device with a red indicator light",
     deliverables: [
       { title: "Research and strategy", body: "Interviews, analytics review, and journey maps that reveal where users struggle and what to fix first." },

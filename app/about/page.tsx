@@ -9,7 +9,6 @@ import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
 import { StatRow } from "@/components/ui/StatRow";
 import { CtaButtons } from "@/components/ui/CtaButtons";
-import { Team } from "@/components/sections/Team";
 import { about } from "@/content/about";
 import { whyUs } from "@/content/why-us";
 import { steps } from "@/content/steps";
@@ -46,7 +45,6 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <Team limit={3} />
 
       <section className="bg-page py-[3rem]">
         <Container>

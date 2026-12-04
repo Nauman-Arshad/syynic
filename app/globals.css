@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --page: #f6f6f6;
+    --page: #f5f7fb;
   }
 
   * {
@@ -29,38 +29,38 @@
   }
 
   ::selection {
-    background: #d2f5a0;
-    color: #0b0b0c;
+    background: #c0d6fd;
+    color: #0b1426;
   }
 }
 
 @layer components {
   /* ---------- Section headings: muted first line, solid second line ---------- */
   .heading-muted {
-    @apply block text-[#9EA3A7] font-medium;
+    @apply block text-muted-soft font-medium;
   }
 
   .heading-gradient {
     background: linear-gradient(
       90deg,
-      #9ba0a4 0%,
-      #35383b 24%,
-      #0b0b0c 50%,
-      #35383b 76%,
-      #9ba0a4 100%
+      #8e97aa 0%,
+      #24447a 24%,
+      #0b1426 50%,
+      #24447a 76%,
+      #8e97aa 100%
     );
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
-  /* ---------- Soft neumorphic surfaces used across the light sections ---------- */
+  /* ---------- Plain white card used across the light sections ---------- */
   .surface-card {
-    @apply rounded-3xl bg-white/90 shadow-card ring-1 ring-black/[.04] backdrop-blur-[2px];
+    @apply rounded-3xl bg-white shadow-card ring-1 ring-ink/[.06];
   }
 
   .surface-quiet {
-    background: linear-gradient(180deg, #fdfdfd 0%, #f4f4f4 100%);
+    background: linear-gradient(180deg, #ffffff 0%, #f5f7fb 100%);
   }
 
   /* ---------- Film grain overlay used on the hero + footer ---------- */

@@ -45,7 +45,7 @@ export default function ServicePage({ params }: Params) {
           <SectionHeading muted="What the engagement" solid="includes" className="mb-[2.4rem]" />
           <div className="grid grid-cols-1 gap-[18px] lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[20px] bg-[#EDEEEF] shadow-card lg:aspect-auto lg:h-full lg:min-h-[420px]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[20px] bg-accent-50 shadow-card lg:aspect-auto lg:h-full lg:min-h-[420px]">
                 <Image src={s.image} alt={s.imageAlt} fill sizes="(max-width: 1024px) 92vw, 40vw" className="object-cover" />
               </div>
             </Reveal>
@@ -97,7 +97,7 @@ export default function ServicePage({ params }: Params) {
                 <Reveal key={c.slug} as="li" delay={i * 0.07}>
                   <Link href={`/work/${c.slug}`} className="group block h-full">
                     <Card className="flex h-full flex-col">
-                      <div className="relative aspect-[201/80] w-full overflow-hidden rounded-[12px] bg-[#1B1030]">
+                      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[12px] bg-navy-900">
                         <Image
                           src={c.image}
                           alt=""
@@ -109,7 +109,7 @@ export default function ServicePage({ params }: Params) {
                       <h3 className="mt-[1rem] text-[1rem] font-semibold tracking-[-0.012em]">{c.title}</h3>
                       <p className="mt-[0.4rem] text-[0.875rem] leading-[1.5] text-ink/70">{c.outcome}</p>
                       <div className="mt-auto flex items-center justify-between pt-[1rem]">
-                        <span className="rounded-full bg-lime-300 px-[0.7rem] py-[0.35rem] text-[0.75rem] font-medium text-ink">{c.result}</span>
+                        <span className="rounded-full bg-accent-50 px-[0.7rem] py-[0.35rem] text-[0.75rem] font-semibold text-accent-700 ring-1 ring-accent-100">{c.result}</span>
                         <ArrowUpRight
                           className="h-[0.9rem] w-[0.9rem] text-ink transition-transform duration-300 group-hover:translate-x-[2px]"
                           strokeWidth={2.2}

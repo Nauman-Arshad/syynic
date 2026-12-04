@@ -9,7 +9,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { StatRow } from "@/components/ui/StatRow";
 import { FaqList } from "@/components/ui/FaqList";
 import { CtaButtons } from "@/components/ui/CtaButtons";
-import { audit } from "@/content/resources";
+import { audit } from "@/content/audit";
 import { links, site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -74,7 +74,7 @@ export default function AuditPage() {
                 <ul className="mt-[1.1rem] space-y-[0.8rem]">
                   {audit.goodFit.map((g) => (
                     <li key={g} className="flex items-start gap-[0.7rem]">
-                      <CheckCircle2 className="mt-[0.15rem] h-[0.95rem] w-[0.95rem] shrink-0 text-lime-300" strokeWidth={1.8} />
+                      <CheckCircle2 className="mt-[0.15rem] h-[0.95rem] w-[0.95rem] shrink-0 text-accent-300" strokeWidth={1.8} />
                       <span className="text-[0.9375rem] leading-[1.5] text-white/85">{g}</span>
                     </li>
                   ))}
@@ -89,7 +89,7 @@ export default function AuditPage() {
                     Pick a slot, tell us a little about your team, and come to the call with the person who knows how the work gets done.
                   </p>
                 </div>
-                <CtaButtons className="mt-[1.6rem]" primary="Book the free audit" secondary={{ label: "Read the playbook first", href: `${links.guides}/ai-workflow-automation-playbook` }} />
+                <CtaButtons className="mt-[1.6rem]" primary="Book the free audit" />
               </Card>
             </Reveal>
           </div>

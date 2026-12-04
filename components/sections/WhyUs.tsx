@@ -1,79 +1,98 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { m } from "framer-motion";
+import { Cpu, Layers, LifeBuoy, Users, Zap } from "lucide-react";
 import { useReveal, EASE } from "@/lib/motion";
 import { Container } from "@/components/layout/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { whyUs } from "@/content/why-us";
+import { whyUs, whyUsPhoto } from "@/content/why-us";
+import { photos } from "@/lib/images";
 
+const icons = [Cpu, Zap, Layers, LifeBuoy];
 
-const tones = {
-  light: {
-    card: "bg-gradient-to-b from-[#FCFCFC] to-[#F3F4F4] ring-1 ring-black/[.04] shadow-[inset_0_1px_0_rgba(255,255,255,.9),0_22px_44px_-32px_rgba(16,24,40,.42)]",
-    title: "text-ink",
-    body: "text-ink/75",
-  },
-  teal: {
-    card: "bg-[#465F5F] shadow-[inset_0_1px_0_rgba(255,255,255,.14),0_26px_48px_-30px_rgba(20,40,40,.75)]",
-    title: "text-white",
-    body: "text-white/80",
-  },
-  charcoal: {
-    card: "bg-slate2 shadow-[inset_0_1px_0_rgba(255,255,255,.12),0_26px_48px_-30px_rgba(12,24,26,.8)]",
-    title: "text-white",
-    body: "text-white/78",
-  },
-  lime: {
-    card: "bg-lime-300 shadow-[inset_0_1px_0_rgba(255,255,255,.55),0_26px_48px_-30px_rgba(120,160,60,.8)]",
-    title: "text-ink",
-    body: "text-ink/80",
-  },
-} as const;
-
-/** 12-column spans matching the comp's alternating wide / narrow rhythm. */
-const spans = ["md:col-span-7", "md:col-span-5", "md:col-span-5", "md:col-span-7"];
-
+/**
+ * Photo-led split: a tall team photo with a card laid over it on the left,
+ * the heading and four reasons on the right. Stacks on phones.
+ */
 export function WhyUs() {
   const { on, from } = useReveal();
 
   return (
-    <section id="why-us" className="bg-page pb-[28px] pt-[61px]">
+    <section id="why-us" className="bg-white py-[96px]">
       <Container>
-        <SectionHeading
-          muted="Why founders and operators"
-          solid="choose to build with us"
-          className="mb-[30px]"
-        />
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* ---------------------------------------------------------- photo */}
+          <m.div
+            initial={from({ opacity: 0, y: 30 })}
+            {...on({ opacity: 1, y: 0 })}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.8, ease: EASE }}
+            className="relative lg:col-span-5"
+          >
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[28px] bg-navy-900 shadow-lift">
+              <Image
+                src={photos.whyUs}
+                alt={whyUsPhoto.alt}
+                fill
+                sizes="(max-width: 1024px) 92vw, 480px"
+                className="object-cover"
+              />
+              <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-navy-950/70 to-transparent" />
+            </div>
 
-        <m.div
-          initial={from("hidden")}
-          {...on("show")}
-          viewport={{ once: true, amount: 0.12 }}
-          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1 } } }}
-          className="grid grid-cols-1 gap-[18px] md:grid-cols-12"
-        >
-          {whyUs.map((c, i) => {
-            const t = tones[c.tone];
-            return (
-              <m.article
-                key={c.title}
-                variants={{
-                  hidden: { opacity: 0, y: 28, scale: 0.975 },
-                  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.7, ease: EASE } },
-                }}
-                className={`${spans[i]} flex min-h-[11rem] flex-col rounded-[18px] p-[1.6rem] transition-transform duration-500 ease-smooth hover:-translate-y-[6px] sm:min-h-[12.8rem] ${t.card}`}
-              >
-                <h3 className={`text-[1.125rem] font-semibold tracking-[-0.012em] ${t.title}`}>
-                  {c.title}
-                </h3>
-                <p className={`mt-auto max-w-[21rem] pt-[2.6rem] text-[1rem] leading-[1.62] ${t.body}`}>
-                  {c.body}
-                </p>
-              </m.article>
-            );
-          })}
-        </m.div>
+            <div className="absolute bottom-5 left-5 right-5 flex items-start gap-3 rounded-[18px] bg-white/95 p-4 shadow-lift ring-1 ring-ink/[.06] backdrop-blur sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-[19rem]">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[12px] bg-accent-600 text-white">
+                <Users className="h-[1.1rem] w-[1.1rem]" strokeWidth={2} />
+              </span>
+              <div>
+                <p className="text-[0.9375rem] font-semibold tracking-[-0.01em] text-ink">{whyUsPhoto.badgeTitle}</p>
+                <p className="mt-0.5 text-[0.8125rem] leading-[1.5] text-muted">{whyUsPhoto.badgeBody}</p>
+              </div>
+            </div>
+          </m.div>
+
+          {/* -------------------------------------------------------- reasons */}
+          <div className="lg:col-span-7">
+            <m.h2
+              initial={from({ opacity: 0, y: 20 })}
+              {...on({ opacity: 1, y: 0 })}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 0.7, ease: EASE }}
+              className="text-[1.9rem] font-semibold leading-[1.25] tracking-[-0.025em] sm:text-[2.4rem]"
+            >
+              <span className="block text-muted-soft">Why founders and operators</span>
+              <span className="block text-ink">choose to build with us</span>
+            </m.h2>
+
+            <m.ul
+              initial={from("hidden")}
+              {...on("show")}
+              viewport={{ once: true, amount: 0.1 }}
+              variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1 } } }}
+              className="mt-10 grid grid-cols-1 gap-x-8 gap-y-9 sm:grid-cols-2"
+            >
+              {whyUs.map((c, i) => {
+                const Icon = icons[i % icons.length];
+                return (
+                  <m.li
+                    key={c.title}
+                    variants={{
+                      hidden: { opacity: 0, y: 20 },
+                      show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
+                    }}
+                  >
+                    <span className="grid h-11 w-11 place-items-center rounded-[12px] bg-accent-50 text-accent-600 ring-1 ring-accent-100">
+                      <Icon className="h-[1.2rem] w-[1.2rem]" strokeWidth={2} />
+                    </span>
+                    <h3 className="mt-4 text-[1.125rem] font-semibold tracking-[-0.018em] text-ink">{c.title}</h3>
+                    <p className="mt-2 text-[0.9375rem] leading-[1.65] text-muted">{c.body}</p>
+                  </m.li>
+                );
+              })}
+            </m.ul>
+          </div>
+        </div>
       </Container>
     </section>
   );

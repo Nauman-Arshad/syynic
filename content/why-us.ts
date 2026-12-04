@@ -24,3 +24,10 @@ export const whyUs = [
     span: "wide" as const,
   },
 ] as const;
+
+/** The photo beside the reasons on the home page, and the card laid over it. */
+export const whyUsPhoto = {
+  alt: "A small product team working at their desks in a bright loft office",
+  badgeTitle: "One senior team",
+  badgeBody: "Strategy, design, and engineering under one roof. No handoffs.",
+} as const;

@@ -13,37 +13,51 @@ module.exports = {
       screens: { "2xl": "1200px" },
     },
     extend: {
+      /* Off-scale steps the components use (text-white/78 etc.). Tailwind only
+         generates opacity modifiers that exist in this scale, so without these
+         the class is silently dropped and the text falls back to ink. */
+      opacity: {
+        72: "0.72",
+        78: "0.78",
+        88: "0.88",
+      },
+      /*
+       * Midnight and electric blue.
+       *   navy    – hero, footer, dark cards, the scrolled navbar
+       *   accent  – calls to action, highlights, icons, links
+       *   page    – the cool off-white canvas the light sections sit on
+       *   ink     – body and heading text on light surfaces
+       */
       colors: {
-        /* Extracted from the reference design */
-        page: "#F6F6F6",
-        ink: "#0B0B0C",
-        night: "#050506",
-        graphite: "#141414",
-        lime: {
-          50: "#F3FCE6",
-          100: "#E7FACB",
-          200: "#DEF8B8",
-          300: "#D2F5A0", // primary lime used on cards / pills
-          400: "#C0E95A",
-          500: "#AEDC4A",
-          600: "#93C231",
+        page: "#F5F7FB",
+        ink: "#0B1426",
+        navy: {
+          950: "#050B18",
+          900: "#0A1730",
+          800: "#0F2142",
+          700: "#18305C",
+          600: "#24447A",
         },
-        slate2: {
-          DEFAULT: "#232E31", // deep slate card
-          light: "#465F5F", // muted teal-slate card
-          deep: "#1B2427",
+        accent: {
+          50: "#EFF5FF",
+          100: "#DCE8FE",
+          200: "#C0D6FD",
+          300: "#93B8FB",
+          400: "#5E95F8",
+          500: "#3B82F6",
+          600: "#2563EB",
+          700: "#1D4ED8",
+          800: "#1E3A8A",
         },
-        teal2: "#465F5F",
         muted: {
-          DEFAULT: "#6E7275",
-          soft: "#9AA0A6",
-          line: "#E7E7E7",
+          DEFAULT: "#5B6478",
+          soft: "#8E97AA",
+          line: "#E3E8F0",
         },
-        indigoInk: "#241B4F", // metrics numerals
       },
       fontFamily: {
-        sans: ["var(--font-outfit)", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ["var(--font-outfit)", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["var(--font-jakarta)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-jakarta)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       fontSize: {
         "display-xl": ["clamp(2.5rem,6.2vw,4.5rem)", { lineHeight: "1.03", letterSpacing: "-0.03em", fontWeight: "600" }],
@@ -55,21 +69,22 @@ module.exports = {
         "5xl": "2.5rem",
       },
       boxShadow: {
-        soft: "0 1px 2px rgba(16,24,40,.04), 0 10px 30px -14px rgba(16,24,40,.14)",
-        card: "0 1px 2px rgba(16,24,40,.03), 0 22px 46px -26px rgba(16,24,40,.22)",
-        lift: "0 30px 60px -26px rgba(16,24,40,.32)",
-        pop: "0 40px 80px -30px rgba(16,24,40,.38)",
-        bevel:
-          "inset 0 1px 0 rgba(255,255,255,.9), 0 1px 1px rgba(16,24,40,.06), 0 14px 26px -14px rgba(16,24,40,.34)",
-        pill: "0 12px 26px -10px rgba(0,0,0,.45)",
-        limeGlow: "0 18px 38px -16px rgba(146,193,49,.75)",
-        insetLine: "inset 0 0 0 1px rgba(255,255,255,.6)",
+        soft: "0 1px 2px rgba(11,20,38,.04), 0 10px 30px -14px rgba(11,20,38,.14)",
+        card: "0 1px 2px rgba(11,20,38,.04), 0 18px 40px -26px rgba(11,20,38,.22)",
+        lift: "0 30px 60px -26px rgba(11,20,38,.32)",
+        pop: "0 40px 80px -30px rgba(11,20,38,.38)",
+        accentGlow: "0 14px 32px -14px rgba(37,99,235,.7)",
       },
       backgroundImage: {
-        "heading-fade":
-          "linear-gradient(90deg,#9BA0A4 0%,#2A2D30 28%,#0B0B0C 50%,#2A2D30 72%,#9BA0A4 100%)",
-        "chip-dark": "linear-gradient(180deg,#5B6164 0%,#17191B 100%)",
-        "tile-dark": "linear-gradient(150deg,#4E5457 0%,#101214 62%,#000 100%)",
+        "heading-fade": "linear-gradient(90deg,#8E97AA 0%,#24447A 28%,#0B1426 50%,#24447A 72%,#8E97AA 100%)",
+        "chip-dark": "linear-gradient(180deg,#24447A 0%,#0A1730 100%)",
+        "tile-dark": "linear-gradient(150deg,#2B57A8 0%,#0F2142 62%,#0A1730 100%)",
+        /* faint 56px grid laid over the navy hero and page headers */
+        "hero-grid":
+          "linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px)",
+      },
+      backgroundSize: {
+        grid: "56px 56px",
       },
       keyframes: {
         marquee: {
@@ -82,7 +97,7 @@ module.exports = {
         },
         floaty: {
           "0%,100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-14px)" },
+          "50%": { transform: "translateY(-10px)" },
         },
         pulseGlow: {
           "0%,100%": { opacity: ".55" },
@@ -103,15 +118,21 @@ module.exports = {
           from: { opacity: "0", transform: "scale(1.04)" },
           to: { opacity: "1", transform: "none" },
         },
+        /* dashboard bars in the hero grow up from the baseline */
+        grow: {
+          from: { transform: "scaleY(.12)", opacity: ".35" },
+          to: { transform: "none", opacity: "1" },
+        },
       },
       animation: {
         marquee: "marquee var(--marquee-duration,46s) linear infinite",
         "marquee-reverse": "marqueeReverse var(--marquee-duration,46s) linear infinite",
-        floaty: "floaty 7s ease-in-out infinite",
+        floaty: "floaty 6s ease-in-out infinite",
         "pulse-glow": "pulseGlow 4s ease-in-out infinite",
         rise: "rise .85s cubic-bezier(.22,1,.36,1) both",
         "rise-lg": "riseLg .8s cubic-bezier(.22,1,.36,1) both",
         "fade-scale": "fadeScale .9s cubic-bezier(.22,1,.36,1) both",
+        grow: "grow .9s cubic-bezier(.22,1,.36,1) both",
       },
       transitionTimingFunction: {
         smooth: "cubic-bezier(.22,1,.36,1)",

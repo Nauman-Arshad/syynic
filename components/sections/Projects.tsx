@@ -14,9 +14,9 @@ import { links } from "@/lib/site";
 type Filter = "All" | ProjectCategory;
 
 const categoryTone: Record<ProjectCategory, string> = {
-  AI: "bg-lime-300 text-ink",
-  SaaS: "bg-slate2 text-white",
-  Web: "bg-[#465F5F] text-white",
+  AI: "bg-accent-100 text-ink",
+  SaaS: "bg-navy-900 text-white",
+  Web: "bg-accent-600 text-white",
 };
 
 /* ------------------------------------------------------------- filter -- */
@@ -25,7 +25,7 @@ function FilterPills({ value, onChange }: { value: Filter; onChange: (f: Filter)
   const options: Filter[] = ["All", ...projectCategories];
   return (
     <div className="flex justify-center">
-      <div className="flex items-center gap-1 rounded-full bg-[#F1F1F1] p-[6px] shadow-[inset_0_1px_2px_rgba(16,24,40,.06),0_1px_0_#fff]" role="group" aria-label="Filter projects">
+      <div className="flex items-center gap-1 rounded-full bg-accent-50/70 p-[6px] shadow-[inset_0_1px_2px_rgba(16,24,40,.06),0_1px_0_#fff]" role="group" aria-label="Filter projects">
         {options.map((o) => (
           <button
             key={o}
@@ -91,8 +91,8 @@ export function Projects({ embedded = false, limit }: { embedded?: boolean; limi
                 transition={{ duration: 0.5, ease: EASE }}
               >
                 <Link href={`/projects/${p.slug}`} className="group block h-full">
-                  <article className="flex h-full flex-col rounded-[20px] bg-gradient-to-b from-[#FCFCFC] to-[#F3F4F4] p-[0.9rem] ring-1 ring-black/[.035] shadow-[inset_0_1px_0_rgba(255,255,255,.9),0_1px_2px_rgba(16,24,40,.05),0_18px_34px_-22px_rgba(16,24,40,.5)] transition-all duration-500 ease-smooth hover:-translate-y-[5px] hover:shadow-[inset_0_1px_0_rgba(255,255,255,.9),0_28px_50px_-24px_rgba(16,24,40,.55)]">
-                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[14px] bg-[#1B1030]">
+                  <article className="flex h-full flex-col rounded-[20px] bg-white p-[0.9rem] ring-1 ring-black/[.035] shadow-[inset_0_1px_0_rgba(255,255,255,.9),0_1px_2px_rgba(16,24,40,.05),0_18px_34px_-22px_rgba(16,24,40,.5)] transition-all duration-500 ease-smooth hover:-translate-y-[5px] hover:shadow-[inset_0_1px_0_rgba(255,255,255,.9),0_28px_50px_-24px_rgba(16,24,40,.55)]">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[14px] bg-navy-900">
                       <Image
                         src={p.image}
                         alt=""

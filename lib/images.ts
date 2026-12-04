@@ -1,41 +1,62 @@
 /**
  * Centralised image sources.
  *
- * Section artwork lives in /public/images and is referenced by path; every
- * <Image> that uses it renders with `fill`, so no intrinsic size is needed.
- * The avatars are still Unsplash CDN assets with explicit width/height/quality.
+ * Photography is served from Unsplash (free licence, https://unsplash.com/license)
+ * at full resolution; next/image downsizes it per screen, so it stays sharp on
+ * retina displays. The host is already allowed in next.config.js and the CSP.
+ * Swap any entry for your own photo (a /public path works too) and every page
+ * that uses it follows.
  */
 
-export const images = {
-  /* ------------------------------------------------------- 3 step bento  */
-  stepOne: "/images/steps/step-1.jpg",
-  stepTwo: "/images/steps/step-2.jpg",
-  stepThree: "/images/steps/step-3.jpg",
-
-  /* ---------------------------------------------------------- audio grid */
-  audio: [
-    "/images/audio/demo-1.jpg",
-    "/images/audio/demo-2.jpg",
-    "/images/audio/demo-3.jpg",
-    "/images/audio/demo-4.jpg",
-  ],
+/**
+ * Project images from the Upwork portfolio, stored in /public/images/work.
+ * Upwork only serves these at 690 x 518 (4:3), so pages show them at 4:3 and
+ * no wider than about 680px; replace a file with a larger export of the same
+ * name to sharpen it everywhere.
+ */
+export const work = {
+  cultureShift: "/images/work/culture-shift.png",
+  cardex: "/images/work/cardex.png",
+  irevise: "/images/work/irevise.png",
+  bodygood: "/images/work/bodygood.png",
+  zarlo: "/images/work/zarlo.png",
+  prospectingAgent: "/images/work/prospecting-agent.png",
+  bgsEmail: "/images/work/bgs-email.png",
+  prospectDesk: "/images/work/prospect-desk.png",
+  autohdr: "/images/work/autohdr.png",
+  telehealth: "/images/work/telehealth.png",
+  mysmsf: "/images/work/mysmsf.png",
+  sousChef: "/images/work/sous-chef.jpg",
+  teleport: "/images/work/teleport.png",
 } as const;
 
-/** Square, face-cropped avatars. */
-export const avatar = (id: string, size = 160) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&crop=faces&w=${size}&h=${size}&q=80`;
+const unsplash = (id: string, width = 2000) =>
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=80`;
 
-export const faces = {
-  a: avatar("photo-1507003211169-0a1dd7228f2d"),
-  b: avatar("photo-1500648767791-00dcc994a43e"),
-  c: avatar("photo-1472099645785-5658abf4ff4e"),
-  d: avatar("photo-1494790108377-be9c29b29330"),
-  e: avatar("photo-1560250097-0b93528c311a"),
-  f: avatar("photo-1573497019940-1c28c88b4f3e"),
-  g: avatar("photo-1607746882042-944635dfe10e"),
-  h: avatar("photo-1599566150163-29194dcaad36"),
-  i: avatar("photo-1580489944761-15a19d654956"),
-  j: avatar("photo-1519085360753-af0119f7cbe7"),
-  k: avatar("photo-1544005313-94ddf0286df2"),
-  l: avatar("photo-1438761681033-6461ffad8d80"),
+export const photos = {
+  /* ---------------------------------------------------------- home page */
+  hero: unsplash("photo-1521737604893-d14cc237f11d", 2400), // small team working around a table
+  whyUs: unsplash("photo-1556761175-b413da4baf72"), // team at desks in a bright loft office
+
+  /* ------------------------------------------------ case studies, projects */
+  retail: unsplash("photo-1556740738-b6a63e27c4df"), // shop assistant with a tablet at the counter
+  warehouse: unsplash("photo-1586528116311-ad8dd3c8310d"), // warehouse floor stacked with parcels
+  analytics: unsplash("photo-1460925895917-afdab827c52f"), // laptop showing an analytics dashboard
+  clinic: unsplash("photo-1629909613654-28e377c37b09"), // bright, modern dental clinic
+  finance: unsplash("photo-1551288049-bebda4e38f71"), // financial charts on a screen
+  teamLaptop: unsplash("photo-1531545514256-b1400bc00f31"), // team gathered round a laptop
+
+  /* ------------------------------------------------------------- services */
+  workflow: unsplash("photo-1519389950473-47ba0277781c"), // overhead view of a team's laptops
+  agents: unsplash("photo-1517245386807-bb43f82c33c4"), // two people talking through a build
+  codeDesk: unsplash("photo-1498050108023-c5249f4df085"), // code on a laptop at a tidy desk
+  presentation: unsplash("photo-1556761175-5973dc0f32e7"), // product demo in a loft office
+  codeClose: unsplash("photo-1517694712202-14dd9538aa97"), // close-up of code on a laptop
+  pairing: unsplash("photo-1531482615713-2afd69097998"), // two colleagues working at a laptop
+  infra: unsplash("photo-1573164713988-8665fc963095"), // engineer in a lit server room
+  codeDark: unsplash("photo-1555066931-4365d14bab8c"), // code on a dark monitor
+  workshop: unsplash("photo-1522071820081-009f0129c71c"), // team working together on laptops
+  laughing: unsplash("photo-1522202176988-66273c2fd55f"), // team laughing over laptops
+  office: unsplash("photo-1551434678-e076c223a692"), // people working at their computers
+  whiteboard: unsplash("photo-1552664730-d307ca884978"), // sticky-note planning session
 } as const;

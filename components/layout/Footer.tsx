@@ -16,12 +16,12 @@ export function Footer() {
 
   return (
     <footer
-      className="relative isolate overflow-hidden bg-[#1D1D1F] pb-[3.9rem] pt-[3.8rem] text-white"
+      className="relative isolate overflow-hidden bg-navy-950 pb-[3.9rem] pt-[4.5rem] text-white"
     >
-      {/* spotlight bookending the dark hero at the top of the page */}
+      {/* soft blue glow and grid, echoing the hero at the top of the page */}
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
-        <div className="absolute inset-0 bg-[radial-gradient(120%_130%_at_50%_115%,#2E2E30_0%,#252527_46%,#161618_100%)]" />
-        <div className="absolute inset-x-0 top-0 h-[46%] bg-[radial-gradient(52%_100%_at_50%_-6%,rgba(255,255,255,.62)_0%,rgba(255,255,255,.34)_38%,rgba(255,255,255,.10)_66%,rgba(255,255,255,0)_90%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(50%_60%_at_15%_0%,rgba(59,130,246,.22),transparent_70%)]" />
+        <div className="absolute inset-0 bg-hero-grid bg-grid [mask-image:radial-gradient(60%_70%_at_15%_0%,#000_20%,transparent_100%)]" />
       </div>
 
       <Container wide>
@@ -34,7 +34,7 @@ export function Footer() {
         >
           {/* -------------------------------------------------- newsletter */}
           <div id="contact" className="scroll-mt-24 lg:col-span-4">
-            <h2 className="max-w-[16ch] text-[1.5rem] font-medium leading-[1.15] tracking-[-0.02em] text-white">
+            <h2 className="max-w-[16ch] text-[1.6rem] font-semibold leading-[1.2] tracking-[-0.025em] text-white">
               {footerCta.heading}
             </h2>
             <p className="mt-[1rem] max-w-[34rem] text-[0.875rem] leading-[1.6] text-white/65">
@@ -42,7 +42,7 @@ export function Footer() {
             </p>
             <a
               href={links.bookCall}
-              className="mt-[1.4rem] inline-flex items-center gap-[0.45rem] rounded-full bg-lime-300 px-[1.3rem] py-[0.7rem] text-[0.875rem] font-medium text-ink shadow-[0_0_0_1px_rgba(255,255,255,.2),0_14px_30px_-12px_rgba(146,193,49,.9)] transition-all duration-300 ease-smooth hover:-translate-y-[1px] hover:bg-lime-200"
+              className="mt-[1.4rem] inline-flex items-center gap-[0.45rem] rounded-full bg-accent-500 px-[1.3rem] py-[0.7rem] text-[0.9375rem] font-semibold text-white shadow-accentGlow transition-all duration-300 ease-smooth hover:-translate-y-[1px] hover:bg-accent-400"
             >
               {footerCta.button}
               <ArrowUpRight className="h-[0.8rem] w-[0.8rem]" strokeWidth={2.4} />
@@ -77,7 +77,7 @@ export function Footer() {
           <nav className="grid grid-cols-2 gap-x-6 gap-y-10 sm:flex sm:justify-between sm:gap-x-10 lg:col-span-8">
             {footerColumns.map((col, ci) => (
               <div key={col.heading}>
-                <h3 className="text-[1rem] font-medium tracking-[-0.01em] text-white">
+                <h3 className="text-[0.9375rem] font-semibold tracking-[-0.01em] text-white">
                   {col.heading}
                 </h3>
                 <ul className="mt-[1.5rem] space-y-[0.5rem]">
@@ -105,7 +105,7 @@ export function Footer() {
         </m.div>
 
         {/* ------------------------------------------------------ bottom bar */}
-        <div className="mt-[2.4rem] flex flex-col items-center justify-between gap-4 sm:flex-row">
+        <div className="mt-[3rem] flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-[2rem] sm:flex-row">
           <a href={links.home} aria-label={`${site.name} home`} className="sm:flex-1">
             <Image src={site.logo} alt={site.name} width={244} height={90} className="h-8 w-auto" />
           </a>
