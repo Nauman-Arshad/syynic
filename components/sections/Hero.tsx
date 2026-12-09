@@ -3,8 +3,7 @@ import Image from "next/image";
 import { ArrowRight, BadgeCheck, Check } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Stars } from "@/components/ui/Stars";
-import { hero, heroPhotoAlt, heroProof, heroStrip } from "@/content/hero";
-import { photos } from "@/lib/images";
+import type { HomePage } from "@/lib/cms/types";
 import { links } from "@/lib/site";
 
 /*
@@ -17,7 +16,7 @@ import { links } from "@/lib/site";
  * the headline on slow devices. The reduced-motion rule in globals.css stills
  * them.
  */
-export function Hero() {
+export function Hero({ hero, proof, strip }: { hero: HomePage["hero"]; proof: HomePage["heroProof"]; strip: HomePage["heroStrip"] }) {
   const lead = hero.headline.slice(0, hero.headline.length - hero.headlineAccent.length).trim();
 
   return (
@@ -25,8 +24,8 @@ export function Hero() {
       {/* ----------------------------------------------------------- photo */}
       <div className="absolute inset-0 -z-10">
         <Image
-          src={photos.hero}
-          alt={heroPhotoAlt}
+          src={hero.image}
+          alt={hero.imageAlt}
           fill
           priority
           quality={85}
@@ -97,12 +96,12 @@ export function Hero() {
             </span>
             <span>
               <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span className="text-[0.9375rem] font-semibold text-white">{heroProof.badge}</span>
+                <span className="text-[0.9375rem] font-semibold text-white">{proof.badge}</span>
                 <Stars size={13} />
               </span>
               <span className="mt-0.5 block text-[0.8125rem] text-white/70">
-                {heroProof.detail} ·{" "}
-                <span className="font-medium text-white/90 underline-offset-2 group-hover:underline">{heroProof.link}</span>
+                {proof.detail} ·{" "}
+                <span className="font-medium text-white/90 underline-offset-2 group-hover:underline">{proof.link}</span>
               </span>
             </span>
           </a>
@@ -110,12 +109,12 @@ export function Hero() {
 
         {/* ------------------------------------------------------ value strip */}
         <ul className="grid grid-cols-1 gap-5 border-t border-white/15 pt-7 sm:grid-cols-3">
-          {heroStrip.map((s) => (
-            <li key={s.step} className="flex items-start gap-3">
+          {strip.map((copy) => (
+            <li key={copy} className="flex items-start gap-3">
               <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent-500/25 text-accent-200">
                 <Check className="h-3.5 w-3.5" strokeWidth={2.6} />
               </span>
-              <p className="max-w-[18rem] text-[0.9375rem] leading-[1.5] text-white/85">{s.copy}</p>
+              <p className="max-w-[18rem] text-[0.9375rem] leading-[1.5] text-white/85">{copy}</p>
             </li>
           ))}
         </ul>

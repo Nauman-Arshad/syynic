@@ -8,7 +8,7 @@ import { Container } from "@/components/layout/Container";
 import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaButtons } from "@/components/ui/CtaButtons";
-import { caseStudies } from "@/content/case-studies";
+import { getCaseStudies } from "@/lib/cms";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -16,7 +16,9 @@ export const metadata: Metadata = {
   description: "Case studies in AI automation, SaaS development, and web design, each with the outcome it produced.",
 };
 
-export default function WorkPage() {
+export default async function WorkPage() {
+  const caseStudies = await getCaseStudies();
+
   return (
     <PageShell>
       <PageHero

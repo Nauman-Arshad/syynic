@@ -6,8 +6,7 @@ import { m } from "framer-motion";
 import { Cpu, Layers, LifeBuoy, Users, Zap } from "lucide-react";
 import { useReveal, EASE } from "@/lib/motion";
 import { Container } from "@/components/layout/Container";
-import { whyUs, whyUsPhoto } from "@/content/why-us";
-import { photos } from "@/lib/images";
+import type { HomePage } from "@/lib/cms/types";
 
 const icons = [Cpu, Zap, Layers, LifeBuoy];
 
@@ -15,7 +14,7 @@ const icons = [Cpu, Zap, Layers, LifeBuoy];
  * Photo-led split: a tall team photo with a card laid over it on the left,
  * the heading and four reasons on the right. Stacks on phones.
  */
-export function WhyUs() {
+export function WhyUs({ reasons, photo }: { reasons: HomePage["whyUs"]; photo: HomePage["whyUsPhoto"] }) {
   const { on, from } = useReveal();
 
   return (
@@ -32,8 +31,8 @@ export function WhyUs() {
           >
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[28px] bg-navy-900 shadow-lift sm:aspect-[16/10] lg:aspect-[4/5]">
               <Image
-                src={photos.whyUs}
-                alt={whyUsPhoto.alt}
+                src={photo.image}
+                alt={photo.alt}
                 fill
                 sizes="(max-width: 1024px) 92vw, 480px"
                 className="object-cover"
@@ -46,8 +45,8 @@ export function WhyUs() {
                 <Users className="h-[1.1rem] w-[1.1rem]" strokeWidth={2} />
               </span>
               <div>
-                <p className="text-[0.9375rem] font-semibold tracking-[-0.01em] text-ink">{whyUsPhoto.badgeTitle}</p>
-                <p className="mt-0.5 text-[0.8125rem] leading-[1.5] text-muted">{whyUsPhoto.badgeBody}</p>
+                <p className="text-[0.9375rem] font-semibold tracking-[-0.01em] text-ink">{photo.badgeTitle}</p>
+                <p className="mt-0.5 text-[0.8125rem] leading-[1.5] text-muted">{photo.badgeBody}</p>
               </div>
             </div>
           </m.div>
@@ -72,7 +71,7 @@ export function WhyUs() {
               variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1 } } }}
               className="mt-10 grid grid-cols-1 gap-x-8 gap-y-9 sm:grid-cols-2"
             >
-              {whyUs.map((c, i) => {
+              {reasons.map((c, i) => {
                 const Icon = icons[i % icons.length];
                 return (
                   <m.li

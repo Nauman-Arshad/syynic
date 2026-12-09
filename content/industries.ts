@@ -1,23 +1,14 @@
+import type { Industry } from "@/lib/cms/types";
+
 /*
+ * Default copy. The site shows this until Sanity is connected (see README),
+ * and scripts/sanity-seed.ts turns it into the first import for Sanity.
+ * Once Sanity is live, edit this content in the Studio instead.
+ *
  * Industry pages. Each one leads with the problems we see most often in that
  * sector and points to the case study that proves the approach (where we have
  * one). Slugs are used in routes and the sitemap, so keep them stable.
  */
-
-/** Glyph shown next to the industry in menus. Mapped to lucide icons in lib/industry-cards.ts. */
-export type IndustryIcon = "health" | "finance" | "travel" | "saas" | "ecommerce" | "logistics";
-
-export type Industry = {
-  slug: string;
-  name: string;
-  icon: IndustryIcon;
-  headline: string;
-  intro: string;
-  pains: readonly string[];
-  builds: readonly string[];
-  /** Slug of the case study shown as proof; omit until there is one. */
-  caseStudy?: string;
-};
 
 export const industries: readonly Industry[] = [
   {
@@ -131,5 +122,3 @@ export const industries: readonly Industry[] = [
     ],
   },
 ];
-
-export const industryBySlug = (slug: string) => industries.find((i) => i.slug === slug);

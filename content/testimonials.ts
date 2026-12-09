@@ -1,16 +1,15 @@
+import type { Testimonial } from "@/lib/cms/types";
+
 /*
+ * Default copy. The site shows this until Sanity is connected (see README),
+ * and scripts/sanity-seed.ts turns it into the first import for Sanity.
+ * Once Sanity is live, edit this content in the Studio instead.
+ *
  * Client reviews, quoted word for word from five-star Upwork feedback (some are
  * excerpts of a longer review). `client` is the client name on the Upwork
  * contract; `project` is what the engagement covered. The home page shows the
  * first six; /reviews shows them all.
  */
-export type Testimonial = {
-  quote: string;
-  client: string;
-  project: string;
-  rating: number;
-};
-
 export const testimonials: readonly Testimonial[] = [
   {
     quote:

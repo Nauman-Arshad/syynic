@@ -10,7 +10,7 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://assets.calendly.com`,
   "style-src 'self' 'unsafe-inline' https://assets.calendly.com",
-  "img-src 'self' data: blob: https://images.unsplash.com https://assets.calendly.com https://calendly.com",
+  "img-src 'self' data: blob: https://images.unsplash.com https://cdn.sanity.io https://assets.calendly.com https://calendly.com",
   "font-src 'self' data:",
   "frame-src https://calendly.com",
   "connect-src 'self' https://calendly.com https://assets.calendly.com",
@@ -41,7 +41,11 @@ const nextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   images: {
     formats: ["image/webp"],
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/**" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
+      // Images uploaded in Sanity Studio.
+      { protocol: "https", hostname: "cdn.sanity.io", pathname: "/images/**" },
+    ],
   },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];

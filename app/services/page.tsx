@@ -8,7 +8,7 @@ import { Container } from "@/components/layout/Container";
 import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaButtons } from "@/components/ui/CtaButtons";
-import { services } from "@/content/services";
+import { getServices } from "@/lib/cms";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -17,9 +17,10 @@ export const metadata: Metadata = {
     "AI automation and agents, custom software, SaaS and web apps, mobile, DevOps, modernization, integrations, and UI/UX design from one senior team. See what each engagement includes.",
 };
 
-const tones = serviceTones(services);
+export default async function ServicesPage() {
+  const services = await getServices();
+  const tones = serviceTones(services);
 
-export default function ServicesPage() {
   return (
     <PageShell>
       <PageHero

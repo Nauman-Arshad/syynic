@@ -5,7 +5,8 @@ import { m, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motio
 import Image from "next/image";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { Container } from "./Container";
-import { navLinks, type NavLink } from "@/content/nav";
+import { buildNavLinks, type NavLink } from "@/content/nav";
+import type { IndustryLink, ServiceLink } from "@/lib/cms/types";
 import { links, site } from "@/lib/site";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -176,7 +177,8 @@ function MobileItem({ item, onNavigate }: { item: NavLink; onNavigate: () => voi
   );
 }
 
-export function Navbar() {
+export function Navbar({ services, industries }: { services: readonly ServiceLink[]; industries: readonly IndustryLink[] }) {
+  const navLinks = React.useMemo(() => buildNavLinks(services, industries), [services, industries]);
   const [scrolled, setScrolled] = React.useState(false);
   const [open, setOpen] = React.useState(false);
   const { scrollY } = useScroll();

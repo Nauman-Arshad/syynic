@@ -13,7 +13,7 @@ import {
   Workflow,
   type LucideIcon,
 } from "lucide-react";
-import type { ServiceIcon } from "@/content/services";
+import type { ServiceIcon } from "@/lib/cms/types";
 
 /** One lucide glyph per service card, shared by the home section and /services. */
 export const serviceIcons: Record<ServiceIcon, LucideIcon> = {

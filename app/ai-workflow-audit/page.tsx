@@ -9,15 +9,17 @@ import { Reveal } from "@/components/ui/Reveal";
 import { StatRow } from "@/components/ui/StatRow";
 import { FaqList } from "@/components/ui/FaqList";
 import { CtaButtons } from "@/components/ui/CtaButtons";
-import { audit } from "@/content/audit";
+import { getAuditPage } from "@/lib/cms";
 import { links, site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: `${audit.eyebrow} — ${site.name}`,
-  description: audit.intro,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const audit = await getAuditPage();
+  return { title: `${audit.eyebrow} — ${site.name}`, description: audit.intro };
+}
 
-export default function AuditPage() {
+export default async function AuditPage() {
+  const audit = await getAuditPage();
+
   return (
     <PageShell>
       <PageHero eyebrow={audit.eyebrow} title={audit.headline} intro={audit.intro} aside={<StatRow stats={audit.stats} onDark />} />

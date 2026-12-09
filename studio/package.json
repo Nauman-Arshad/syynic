@@ -1,0 +1,26 @@
+{
+  "name": "syyniq-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sanity Studio for editing the Syyniq website",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "import-content": "sanity dataset import seed/content.ndjson --dataset production --replace"
+  },
+  "engines": {
+    "node": ">=22.21"
+  },
+  "dependencies": {
+    "@sanity/orderable-document-list": "^3.0.1",
+    "@sanity/vision": "^7.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0",
+    "styled-components": "^6.7.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

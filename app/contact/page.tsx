@@ -8,16 +8,17 @@ import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
 import { FaqList } from "@/components/ui/FaqList";
 import { CalendlyInline } from "@/components/ui/CalendlyInline";
-import { contact } from "@/content/contact";
-import { faqs } from "@/content/faqs";
+import { getContactPage, getHomePage } from "@/lib/cms";
 import { email, links, site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: `Contact — ${site.name}`,
-  description: contact.intro,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const contact = await getContactPage();
+  return { title: `Contact — ${site.name}`, description: contact.intro };
+}
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const [contact, { faqs }] = await Promise.all([getContactPage(), getHomePage()]);
+
   return (
     <PageShell>
       <PageHero eyebrow={contact.eyebrow} title={contact.headline} intro={contact.intro} />

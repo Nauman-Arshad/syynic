@@ -8,7 +8,7 @@ import { ArrowUpRight } from "lucide-react";
 import { useReveal, EASE } from "@/lib/motion";
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { projects, projectCategories, type ProjectCategory } from "@/content/projects";
+import { projectCategories, type Project, type ProjectCategory } from "@/lib/cms/types";
 import { links } from "@/lib/site";
 
 type Filter = "All" | ProjectCategory;
@@ -57,7 +57,15 @@ function FilterPills({ value, onChange }: { value: Filter; onChange: (f: Filter)
  * Filterable project gallery. `embedded` drops the heading for use under a
  * PageHero; `limit` caps the grid on the home page and adds a "see all" link.
  */
-export function Projects({ embedded = false, limit }: { embedded?: boolean; limit?: number }) {
+export function Projects({
+  projects,
+  embedded = false,
+  limit,
+}: {
+  projects: readonly Project[];
+  embedded?: boolean;
+  limit?: number;
+}) {
   const [filter, setFilter] = React.useState<Filter>("All");
   const { on, from } = useReveal();
 

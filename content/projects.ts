@@ -1,36 +1,22 @@
 import { work } from "@/lib/images";
-
-export type ProjectCategory = "AI" | "SaaS" | "Web";
+import type { PageIntro, Project } from "@/lib/cms/types";
 
 /*
+ * Default copy. The site shows this until Sanity is connected (see README),
+ * and scripts/sanity-seed.ts turns it into the first import for Sanity.
+ * Once Sanity is live, edit this content in the Studio instead.
+ *
  * Project gallery: the products and systems themselves, one card per build.
  * Case studies (content/case-studies.ts) tell the outcome story; projects
  * show what was built. Every entry is a real build from the Upwork portfolio;
  * `role` is the role held on it. Images are free-licence photos matched to
  * each brand's field (see `work` in lib/images.ts).
  */
-export const projectsIntro = {
+export const projectsIntro: PageIntro = {
   eyebrow: "Projects",
   headline: "Systems we have designed, built, and shipped.",
   intro:
     "A selection of products across AI automation, SaaS, and web. Each entry shows what was built, the stack behind it, and the problem it solves.",
-} as const;
-
-export const projectCategories: readonly ProjectCategory[] = ["AI", "SaaS", "Web"];
-
-export type Project = {
-  slug: string;
-  name: string;
-  tagline: string;
-  category: ProjectCategory;
-  stack: readonly string[];
-  role: string;
-  image: string;
-  summary: string;
-  highlights: readonly string[];
-  problem: string;
-  /** Slug of a related case study in content/case-studies.ts. */
-  caseStudy?: string;
 };
 
 export const projects: readonly Project[] = [
@@ -217,5 +203,3 @@ export const projects: readonly Project[] = [
     problem: "Designers who want to sell printable designs without losing control of their files.",
   },
 ];
-
-export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug);
