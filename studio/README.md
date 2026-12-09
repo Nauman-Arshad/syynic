@@ -5,7 +5,7 @@ The editor for the website's content, built on [Sanity Studio](https://www.sanit
 | Command | Purpose |
 | --- | --- |
 | `npm run dev` | Run the Studio at http://localhost:3333 |
-| `npm run deploy` | Host it at `https://<name>.sanity.studio` |
+| `npm run deploy` | Publish it to https://syyniq.sanity.studio |
 | `npm run import-content` | Load `seed/content.ndjson` into the `production` dataset, replacing documents with the same IDs |
 
 Needs Node.js 22.21 or later and `SANITY_STUDIO_PROJECT_ID` in `studio/.env` (copy `.env.example`).
