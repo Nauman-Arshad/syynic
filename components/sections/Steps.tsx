@@ -6,7 +6,7 @@ import { useReveal, EASE } from "@/lib/motion";
 import { Search, CodeXml, Rocket } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { steps } from "@/content/steps";
+import type { Step } from "@/lib/cms/types";
 
 const icons = { search: Search, code: CodeXml, rocket: Rocket } as const;
 
@@ -14,7 +14,7 @@ const icons = { search: Search, code: CodeXml, rocket: Rocket } as const;
  * Three numbered phases side by side, joined by a dashed line on wide screens.
  * The middle phase sits on navy so the row has a focal point.
  */
-export function Steps() {
+export function Steps({ steps }: { steps: readonly Step[] }) {
   const { on, from } = useReveal();
 
   return (

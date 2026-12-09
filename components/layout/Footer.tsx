@@ -6,12 +6,22 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { useReveal, EASE } from "@/lib/motion";
 import { Container } from "./Container";
-import { footerColumns, footerCta } from "@/content/footer";
+import { buildFooterColumns } from "@/content/footer";
+import type { IndustryLink, ServiceLink, SiteSettings } from "@/lib/cms/types";
 import { links, site, social } from "@/lib/site";
 import { socialIcons } from "@/components/ui/SocialIcons";
 
 
-export function Footer() {
+export function Footer({
+  services,
+  industries,
+  cta: footerCta,
+}: {
+  services: readonly ServiceLink[];
+  industries: readonly IndustryLink[];
+  cta: SiteSettings["footerCta"];
+}) {
+  const footerColumns = React.useMemo(() => buildFooterColumns(services, industries), [services, industries]);
   const { on, from } = useReveal();
 
   return (

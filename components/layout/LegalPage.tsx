@@ -1,21 +1,13 @@
 import { Container } from "./Container";
 import { PageShell } from "./PageShell";
 import { PageHero } from "./PageHero";
-import { legalUpdated, type LegalSection } from "@/content/legal";
+import type { LegalDoc } from "@/lib/cms/types";
 
 /** Shared shell for the legal routes: title band, then the document. */
-export function LegalPage({
-  title,
-  intro,
-  sections,
-}: {
-  title: string;
-  intro: string;
-  sections: LegalSection[];
-}) {
+export function LegalPage({ title, intro, updated, sections }: LegalDoc) {
   return (
     <PageShell>
-      <PageHero eyebrow={`Last updated ${legalUpdated}`} title={title} intro={intro} />
+      <PageHero eyebrow={`Last updated ${updated}`} title={title} intro={intro} />
       <section className="bg-page text-ink">
         <Container className="py-[3.6rem]">
           <div className="max-w-[46rem]">

@@ -1,17 +1,21 @@
 import { email, site } from "@/lib/site";
+import type { LegalDoc } from "@/lib/cms/types";
 
 /*
+ * Default copy. The site shows this until Sanity is connected (see README),
+ * and scripts/sanity-seed.ts turns it into the first import for Sanity.
+ * Once Sanity is live, edit this content in the Studio instead.
+ *
  * Placeholder legal copy so the footer links resolve to real pages. Have a
  * lawyer review and replace this before launch; the structure is standard, the
  * wording is not tailored to your jurisdiction or business.
  */
 
-export type LegalSection = { heading: string; body: string[] };
+const legalUpdated = "September 9, 2026";
 
-export const legalUpdated = "September 9, 2026";
-
-export const terms: { title: string; intro: string; sections: LegalSection[] } = {
+export const terms: LegalDoc = {
   title: "Terms of Service",
+  updated: legalUpdated,
   intro: `These terms govern your use of the ${site.name} website. By using the site you agree to them. Engagements for services are governed by a separate written agreement.`,
   sections: [
     {
@@ -57,8 +61,9 @@ export const terms: { title: string; intro: string; sections: LegalSection[] } =
   ],
 };
 
-export const privacy: { title: string; intro: string; sections: LegalSection[] } = {
+export const privacy: LegalDoc = {
   title: "Privacy Policy",
+  updated: legalUpdated,
   intro: `This policy explains what personal data ${site.name} collects through this website, why, and what your rights are.`,
   sections: [
     {

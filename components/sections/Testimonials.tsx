@@ -7,7 +7,7 @@ import { useReveal, EASE } from "@/lib/motion";
 import { Container } from "@/components/layout/Container";
 import { Stars } from "@/components/ui/Stars";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { testimonials } from "@/content/testimonials";
+import type { Testimonial } from "@/lib/cms/types";
 import { upworkProfile } from "@/lib/site";
 
 /** Two-letter initials for the avatar disc ("Culture Shift Advisors" → "CS"). */
@@ -27,7 +27,7 @@ const HOME_COUNT = 6;
  * home page; `embedded` drops the heading and shows every review, for use
  * under the /reviews PageHero.
  */
-export function Testimonials({ embedded = false }: { embedded?: boolean }) {
+export function Testimonials({ testimonials, embedded = false }: { testimonials: readonly Testimonial[]; embedded?: boolean }) {
   const { on, from } = useReveal();
   const list = embedded ? testimonials : testimonials.slice(0, HOME_COUNT);
 

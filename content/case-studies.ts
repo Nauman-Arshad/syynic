@@ -1,30 +1,16 @@
 import { work } from "@/lib/images";
+import type { CaseStudy } from "@/lib/cms/types";
 
 /*
+ * Default copy. The site shows this until Sanity is connected (see README),
+ * and scripts/sanity-seed.ts turns it into the first import for Sanity.
+ * Once Sanity is live, edit this content in the Studio instead.
+ *
  * Case studies from real engagements. Facts and figures come from the Upwork
  * portfolio and contract history; quotes are word for word from the client's
  * Upwork review. Timelines are the contract dates. Images are free-licence
  * photos matched to each brand's field (see `work` in lib/images.ts).
  */
-export type CaseStudy = {
-  slug: string;
-  title: string;
-  outcome: string;
-  /** Short headline result shown as a pill on cards. */
-  result: string;
-  client: string;
-  industry: string;
-  /** Service slugs from content/services.ts. */
-  services: readonly string[];
-  timeline: string;
-  image: string;
-  imageAlt: string;
-  challenge: string;
-  approach: readonly string[];
-  results: readonly { value: string; label: string }[];
-  /** Word for word from the client's review, when there is one. */
-  quote?: string;
-};
 
 export const caseStudies: readonly CaseStudy[] = [
   {
@@ -138,5 +124,3 @@ export const caseStudies: readonly CaseStudy[] = [
     ],
   },
 ];
-
-export const caseStudyBySlug = (slug: string) => caseStudies.find((c) => c.slug === slug);

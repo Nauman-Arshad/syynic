@@ -1,11 +1,17 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
-import { services } from "@/content/services";
-import { caseStudies } from "@/content/case-studies";
-import { industries } from "@/content/industries";
-import { projects } from "@/content/projects";
+import { getCaseStudies, getIndustries, getProjects, getServices } from "@/lib/cms";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+/* Pick up services, case studies, and pages added in Sanity. */
+export const revalidate = 60;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [services, caseStudies, projects, industries] = await Promise.all([
+    getServices(),
+    getCaseStudies(),
+    getProjects(),
+    getIndustries(),
+  ]);
   const lastModified = new Date();
   const entry = (path: string, priority: number, changeFrequency: "weekly" | "monthly" | "yearly" = "monthly") => ({
     url: `${site.url}${path}`,

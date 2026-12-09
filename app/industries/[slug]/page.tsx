@@ -11,27 +11,26 @@ import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
 import { StatRow } from "@/components/ui/StatRow";
 import { CtaButtons } from "@/components/ui/CtaButtons";
-import { industries, industryBySlug } from "@/content/industries";
-import { caseStudyBySlug } from "@/content/case-studies";
+import { getCaseStudy, getIndustries, getIndustry } from "@/lib/cms";
 import { site } from "@/lib/site";
 
 type Params = { params: { slug: string } };
 
-export function generateStaticParams() {
-  return industries.map((i) => ({ slug: i.slug }));
+export async function generateStaticParams() {
+  return (await getIndustries()).map((i) => ({ slug: i.slug }));
 }
 
-export function generateMetadata({ params }: Params): Metadata {
-  const ind = industryBySlug(params.slug);
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const ind = await getIndustry(params.slug);
   if (!ind) return {};
   return { title: `${ind.name} — ${site.name}`, description: ind.headline };
 }
 
-export default function IndustryPage({ params }: Params) {
-  const ind = industryBySlug(params.slug);
+export default async function IndustryPage({ params }: Params) {
+  const ind = await getIndustry(params.slug);
   if (!ind) notFound();
-  const proof = ind.caseStudy ? caseStudyBySlug(ind.caseStudy) : undefined;
-  const others = industries.filter((o) => o.slug !== ind.slug);
+  const proof = ind.caseStudy ? await getCaseStudy(ind.caseStudy) : undefined;
+  const others = (await getIndustries()).filter((o) => o.slug !== ind.slug);
 
   return (
     <PageShell>

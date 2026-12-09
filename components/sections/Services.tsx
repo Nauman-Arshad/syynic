@@ -8,7 +8,7 @@ import { serviceIcons, serviceTones, isDarkTone } from "@/lib/service-cards";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { services } from "@/content/services";
+import type { ServiceCard } from "@/lib/cms/types";
 import { links } from "@/lib/site";
 import { ArrowUpRight } from "lucide-react";
 
@@ -94,7 +94,7 @@ function AfterChart() {
 /** The home page shows the first six services; /services lists all of them. */
 const HOME_SERVICE_COUNT = 6;
 
-export function Services() {
+export function Services({ services }: { services: readonly ServiceCard[] }) {
   const { on, from } = useReveal();
   const featured = services.slice(0, HOME_SERVICE_COUNT);
   const tones = serviceTones(featured);
@@ -122,8 +122,8 @@ export function Services() {
             const Icon = serviceIcons[card.icon];
             return (
               <m.li
-                key={card.id}
-                id={card.id}
+                key={card.slug}
+                id={card.slug}
                 variants={{
                   hidden: { opacity: 0, y: 28, scale: 0.97 },
                   show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.7, ease: EASE } },

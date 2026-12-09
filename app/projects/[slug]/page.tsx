@@ -9,27 +9,27 @@ import { Container } from "@/components/layout/Container";
 import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaButtons } from "@/components/ui/CtaButtons";
-import { projects, projectBySlug } from "@/content/projects";
-import { caseStudyBySlug } from "@/content/case-studies";
+import { getCaseStudy, getProject, getProjects } from "@/lib/cms";
 import { links, site } from "@/lib/site";
 
 type Params = { params: { slug: string } };
 
-export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await getProjects()).map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: Params): Metadata {
-  const p = projectBySlug(params.slug);
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const p = await getProject(params.slug);
   if (!p) return {};
   return { title: `${p.name} — ${site.name}`, description: p.tagline };
 }
 
-export default function ProjectPage({ params }: Params) {
-  const p = projectBySlug(params.slug);
+export default async function ProjectPage({ params }: Params) {
+  const p = await getProject(params.slug);
   if (!p) notFound();
 
-  const study = p.caseStudy ? caseStudyBySlug(p.caseStudy) : undefined;
+  const projects = await getProjects();
+  const study = p.caseStudy ? await getCaseStudy(p.caseStudy) : undefined;
   const idx = projects.findIndex((x) => x.slug === p.slug);
   const next = projects[(idx + 1) % projects.length];
   const related = projects.filter((o) => o.slug !== p.slug && o.category === p.category).slice(0, 2);

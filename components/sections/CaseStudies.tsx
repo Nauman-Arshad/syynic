@@ -7,12 +7,12 @@ import { ArrowUpRight } from "lucide-react";
 import { useReveal, EASE } from "@/lib/motion";
 import { Container } from "@/components/layout/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { caseStudies } from "@/content/case-studies";
+import type { CaseStudy } from "@/lib/cms/types";
 
 /**
  * Four outcome-led case study cards, each linking to its page under /work.
  */
-export function CaseStudies() {
+export function CaseStudies({ caseStudies }: { caseStudies: readonly CaseStudy[] }) {
   const { on, from } = useReveal();
 
   return (

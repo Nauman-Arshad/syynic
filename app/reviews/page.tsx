@@ -7,7 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { StatRow } from "@/components/ui/StatRow";
 import { CtaButtons } from "@/components/ui/CtaButtons";
 import { Testimonials } from "@/components/sections/Testimonials";
-import { metrics } from "@/content/metrics";
+import { getSiteSettings, getTestimonials } from "@/lib/cms";
 import { links, site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,10 +15,11 @@ export const metadata: Metadata = {
   description: "Five-star Upwork reviews from clients who built AI automations, SaaS products, and web apps with Syyniq.",
 };
 
-/* Job Success, earnings, and review count from the public Upwork profile. */
-const stats = [metrics[0], metrics[1], metrics[3]];
+export default async function ReviewsPage() {
+  const [settings, testimonials] = await Promise.all([getSiteSettings(), getTestimonials()]);
+  /* Job Success, earnings, and review count: the 1st, 2nd, and 4th track-record figures. */
+  const stats = [0, 1, 3].map((i) => settings.metrics[i]).filter(Boolean);
 
-export default function ReviewsPage() {
   return (
     <PageShell>
       <PageHero
@@ -28,7 +29,7 @@ export default function ReviewsPage() {
         aside={<StatRow stats={stats} onDark />}
       />
 
-      <Testimonials embedded />
+      <Testimonials testimonials={testimonials} embedded />
 
       <section className="bg-page pb-[4.5rem] pt-[2rem]">
         <Container>

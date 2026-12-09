@@ -7,7 +7,7 @@ import { Container } from "@/components/layout/Container";
 import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaButtons } from "@/components/ui/CtaButtons";
-import { industries } from "@/content/industries";
+import { getIndustries } from "@/lib/cms";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -18,7 +18,9 @@ export const metadata: Metadata = {
 
 const tones = ["light", "teal", "light", "dark", "lime"] as const;
 
-export default function IndustriesPage() {
+export default async function IndustriesPage() {
+  const industries = await getIndustries();
+
   return (
     <PageShell>
       <PageHero

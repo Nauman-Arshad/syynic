@@ -36,6 +36,14 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+/*
+ * Re-render pages at most once a minute, so edits published in Sanity go live
+ * without a redeploy. Keep in step with REVALIDATE_SECONDS in lib/cms/client.ts
+ * (Next needs a literal here). Publishing also clears the cache at once when the
+ * Sanity webhook is set up (app/api/revalidate).
+ */
+export const revalidate = 60;
+
 export const viewport: Viewport = {
   themeColor: site.themeColor,
   width: "device-width",

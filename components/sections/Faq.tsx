@@ -6,13 +6,13 @@ import { useReveal, EASE } from "@/lib/motion";
 import { Plus } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { CtaButtons } from "@/components/ui/CtaButtons";
-import { faqs } from "@/content/faqs";
+import type { Faq as FaqItem } from "@/lib/cms/types";
 
 /**
  * Two columns on wide screens: the heading and a call to action on the left,
  * the accordion on the right. Stacks on phones.
  */
-export function Faq() {
+export function Faq({ faqs }: { faqs: readonly FaqItem[] }) {
   const [open, setOpen] = React.useState<number | null>(0);
   const { on, from } = useReveal();
 

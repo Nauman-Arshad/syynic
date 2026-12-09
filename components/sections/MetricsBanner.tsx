@@ -4,10 +4,10 @@ import React from "react";
 import { m } from "framer-motion";
 import { useReveal, EASE } from "@/lib/motion";
 import { Container } from "@/components/layout/Container";
-import { metrics } from "@/content/metrics";
+import type { Stat } from "@/lib/cms/types";
 
 
-export function MetricsBanner() {
+export function MetricsBanner({ metrics }: { metrics: readonly Stat[] }) {
   const { on, from } = useReveal();
 
   return (

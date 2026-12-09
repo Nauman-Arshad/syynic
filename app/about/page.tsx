@@ -9,21 +9,20 @@ import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
 import { StatRow } from "@/components/ui/StatRow";
 import { CtaButtons } from "@/components/ui/CtaButtons";
-import { about } from "@/content/about";
-import { whyUs } from "@/content/why-us";
-import { steps } from "@/content/steps";
-import { services } from "@/content/services";
+import { getAboutPage, getHomePage, getServices } from "@/lib/cms";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: `About — ${site.name}`,
-  description: about.intro,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const about = await getAboutPage();
+  return { title: `About — ${site.name}`, description: about.intro };
+}
 
 const toneMap = { light: "light", teal: "teal", charcoal: "dark", lime: "lime" } as const;
 const stepIcons = { search: Search, code: CodeXml, rocket: Rocket } as const;
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const [about, { whyUs, steps }, services] = await Promise.all([getAboutPage(), getHomePage(), getServices()]);
+
   return (
     <PageShell>
       <PageHero eyebrow={about.eyebrow} title={about.headline} intro={about.intro} aside={<StatRow stats={about.facts} onDark />} />

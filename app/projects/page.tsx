@@ -6,20 +6,22 @@ import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaButtons } from "@/components/ui/CtaButtons";
 import { Projects } from "@/components/sections/Projects";
-import { projectsIntro } from "@/content/projects";
+import { getProjects, getProjectsPage } from "@/lib/cms";
 import { links, site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: `Projects — ${site.name}`,
-  description: projectsIntro.intro,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const intro = await getProjectsPage();
+  return { title: `Projects — ${site.name}`, description: intro.intro };
+}
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const [projectsIntro, projects] = await Promise.all([getProjectsPage(), getProjects()]);
+
   return (
     <PageShell>
       <PageHero eyebrow={projectsIntro.eyebrow} title={projectsIntro.headline} intro={projectsIntro.intro} />
 
-      <Projects embedded />
+      <Projects projects={projects} embedded />
 
       <section className="bg-page pb-[4.5rem] pt-[1rem]">
         <Container>

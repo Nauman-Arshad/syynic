@@ -1,34 +1,20 @@
 import { photos } from "@/lib/images";
-
-export type ServiceFaq = { q: string; a: string };
-export type ServiceStep = { title: string; body: string };
-
-/** Glyph shown on the service card. Mapped to lucide icons in the components. */
-export type ServiceIcon =
-  | "workflow"
-  | "bot"
-  | "code"
-  | "rocket"
-  | "globe"
-  | "smartphone"
-  | "cloud"
-  | "refresh"
-  | "brain"
-  | "atom"
-  | "plug"
-  | "pen";
+import type { Service } from "@/lib/cms/types";
 
 /*
+ * Default copy. The site shows this until Sanity is connected (see README),
+ * and scripts/sanity-seed.ts turns it into the first import for Sanity.
+ * Once Sanity is live, edit this content in the Studio instead.
+ *
  * The twelve services. The card fields (title, icon, summary, bullets) drive the
  * home page and /services; everything else drives /services/[slug].
- * Slugs are referenced from content/case-studies.ts, so keep them stable.
+ * Slugs are referenced from case studies, so keep them stable.
  */
-export const services = [
+export const services: readonly Service[] = [
   {
-    id: "ai-automations",
     slug: "ai-automations",
     title: "AI Workflow Automation",
-    icon: "workflow" as ServiceIcon,
+    icon: "workflow",
     summary:
       "AI-driven workflows trained on your business and wired into the tools you already use, so repetitive work runs itself.",
     bullets: [
@@ -67,10 +53,9 @@ export const services = [
     ],
   },
   {
-    id: "ai-agents",
     slug: "ai-agent-development",
     title: "AI Agent Development",
-    icon: "bot" as ServiceIcon,
+    icon: "bot",
     summary:
       "Voice and chat agents that qualify leads, book appointments, and resolve tickets around the clock, built on your scripts and data.",
     bullets: [
@@ -108,10 +93,9 @@ export const services = [
     ],
   },
   {
-    id: "custom-software",
     slug: "custom-software-development",
     title: "Custom Software Development",
-    icon: "code" as ServiceIcon,
+    icon: "code",
     summary:
       "Internal tools, portals, and line-of-business systems built around how your company actually works, not how a vendor thinks it should.",
     bullets: [
@@ -149,10 +133,9 @@ export const services = [
     ],
   },
   {
-    id: "saas-engineering",
     slug: "saas-development",
     title: "SaaS MVP Development",
-    icon: "rocket" as ServiceIcon,
+    icon: "rocket",
     highlighted: true,
     summary:
       "From first MVP to enterprise platform: clean architecture, secure APIs, and cloud infrastructure that stays fast as you grow.",
@@ -191,10 +174,9 @@ export const services = [
     ],
   },
   {
-    id: "web-development",
     slug: "web-development",
     title: "Web Application Development",
-    icon: "globe" as ServiceIcon,
+    icon: "globe",
     summary:
       "Websites and web apps built to convert, load instantly, and rank. Figma to production without losing a pixel.",
     bullets: [
@@ -232,10 +214,9 @@ export const services = [
     ],
   },
   {
-    id: "mobile-development",
     slug: "mobile-app-development",
     title: "Mobile App Development",
-    icon: "smartphone" as ServiceIcon,
+    icon: "smartphone",
     summary:
       "iOS and Android apps that feel native, work offline, and ship through the stores without drama.",
     bullets: [
@@ -273,10 +254,9 @@ export const services = [
     ],
   },
   {
-    id: "devops-cloud",
     slug: "devops-cloud",
     title: "DevOps & Cloud",
-    icon: "cloud" as ServiceIcon,
+    icon: "cloud",
     summary:
       "Cloud infrastructure, CI/CD, and observability that let a small team ship daily without waking up at night.",
     bullets: [
@@ -314,10 +294,9 @@ export const services = [
     ],
   },
   {
-    id: "modernization",
     slug: "software-modernization",
     title: "Software Modernization",
-    icon: "refresh" as ServiceIcon,
+    icon: "refresh",
     summary:
       "Legacy systems moved to modern stacks and cloud infrastructure, incrementally, without stopping the business.",
     bullets: [
@@ -355,10 +334,9 @@ export const services = [
     ],
   },
   {
-    id: "ai-ml",
     slug: "ai-machine-learning",
     title: "AI & Machine Learning",
-    icon: "brain" as ServiceIcon,
+    icon: "brain",
     summary:
       "Models and AI features built on your data: forecasting, recommendations, search, and vision that move a number you care about.",
     bullets: [
@@ -396,10 +374,9 @@ export const services = [
     ],
   },
   {
-    id: "react-native",
     slug: "react-native-development",
     title: "React Native App Development",
-    icon: "atom" as ServiceIcon,
+    icon: "atom",
     summary:
       "One codebase, two native apps. React Native builds that share logic with your web product and ship to both stores faster.",
     bullets: [
@@ -437,10 +414,9 @@ export const services = [
     ],
   },
   {
-    id: "integrations",
     slug: "api-crm-integrations",
     title: "API & CRM Integrations",
-    icon: "plug" as ServiceIcon,
+    icon: "plug",
     summary:
       "Your CRM, billing, support, and back-office tools connected so data is entered once and correct everywhere.",
     bullets: [
@@ -478,10 +454,9 @@ export const services = [
     ],
   },
   {
-    id: "ui-ux-design",
     slug: "ui-ux-design",
     title: "UI/UX Design",
-    icon: "pen" as ServiceIcon,
+    icon: "pen",
     summary:
       "Research, flows, and interfaces that make complex products feel obvious, designed by people who also build them.",
     bullets: [
@@ -518,8 +493,4 @@ export const services = [
       { q: "Do you also build what you design?", a: "We can. Design and engineering sit on the same team, which is why our designs ship without compromise." },
     ],
   },
-] as const;
-
-export type Service = (typeof services)[number];
-
-export const serviceBySlug = (slug: string) => services.find((s) => s.slug === slug);
+];

@@ -12,27 +12,27 @@ import { Reveal } from "@/components/ui/Reveal";
 import { StatRow } from "@/components/ui/StatRow";
 import { FaqList } from "@/components/ui/FaqList";
 import { CtaButtons } from "@/components/ui/CtaButtons";
-import { services, serviceBySlug } from "@/content/services";
-import { caseStudies } from "@/content/case-studies";
+import { getCaseStudies, getService, getServices } from "@/lib/cms";
 import { site } from "@/lib/site";
 
 type Params = { params: { slug: string } };
 
-export function generateStaticParams() {
-  return services.map((s) => ({ slug: s.slug }));
+export async function generateStaticParams() {
+  return (await getServices()).map((s) => ({ slug: s.slug }));
 }
 
-export function generateMetadata({ params }: Params): Metadata {
-  const s = serviceBySlug(params.slug);
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const s = await getService(params.slug);
   if (!s) return {};
   return { title: `${s.eyebrow} — ${site.name}`, description: s.summary };
 }
 
-export default function ServicePage({ params }: Params) {
-  const s = serviceBySlug(params.slug);
+export default async function ServicePage({ params }: Params) {
+  const s = await getService(params.slug);
   if (!s) notFound();
 
-  const related = caseStudies.filter((c) => (c.services as readonly string[]).includes(s.slug));
+  const [caseStudies, services] = await Promise.all([getCaseStudies(), getServices()]);
+  const related = caseStudies.filter((c) => c.services.includes(s.slug));
   const others = services.filter((o) => o.slug !== s.slug);
 
   return (
