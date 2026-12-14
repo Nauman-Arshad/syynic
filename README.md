@@ -89,7 +89,7 @@ The site reads every page's copy, the services, case studies, projects, industri
    ```bash
    npm run import-content
    ```
-4. **Open the Studio.** `npm run dev` serves it at http://localhost:3333. If it asks to add a CORS origin, allow `http://localhost:3333` with credentials. When it looks right, `npm run deploy` hosts it at `https://<name>.sanity.studio` for anyone you invite under Members in sanity.io/manage.
+4. **Open the Studio.** `npm run dev` serves it at http://localhost:3333. If it asks to add a CORS origin, allow `http://localhost:3333` with credentials. When it looks right, `npm run deploy` publishes it to https://syyniq.sanity.studio (set by `studioHost` in `studio/sanity.cli.ts`) for anyone you invite under Members in sanity.io/manage.
 5. **Point the site at Sanity.** Add `SANITY_PROJECT_ID` (and `SANITY_DATASET` if not `production`) to `.env.local` and to the hosting provider's environment variables, then redeploy.
 6. **Optional: instant updates.** In sanity.io/manage > API > Webhooks, add a webhook to `https://<your-domain>/api/revalidate` on create, update, and delete, with a secret. Put the same secret in `SANITY_REVALIDATE_SECRET`.
 
